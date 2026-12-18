@@ -25,14 +25,14 @@
             return this._name;
         }
 
-        def _notExists: Bool = false;
+        var _notExists: Bool = false;
         handler this.notExists = Bool {
             this._notExists = value;
             return this._notExists;
         }
 
-        def _columns: Map[String, SrdRef[Column]];
-        handler this.columns = Map[String, SrdRef[Column]] {
+        var _columns: Map[String, SRef[Column]];
+        handler this.columns = Map[String, SRef[Column]] {
             this._columns.clear();
             def i: Int;
             for i = 0, i < value.keys.getLength(), ++i {
@@ -55,8 +55,8 @@
             return this._primaryKey(0);
         }
 
-        def _foreignKeys: Array[SrdRef[ForeignKey]];
-        handler this.foreignKeys = Array[SrdRef[ForeignKey]] {
+        var _foreignKeys: Array[SRef[ForeignKey]];
+        handler this.foreignKeys = Array[SRef[ForeignKey]] {
             this._foreignKeys = value;
             return this._foreignKeys;
         }
@@ -87,10 +87,10 @@
         }
 
         handler this.generateSqlString(driver: ref[Driver]): String {
-            def sql: String = "CREATE TABLE ";
+            var sql: String = "CREATE TABLE ";
             if this._notExists sql += "IF NOT EXISTS \"";
             sql += this._name + "\"(\n" + this.generateColumnsString(driver);
-            def constraintsSql: String = this.generateConstraintsString();
+            var constraintsSql: String = this.generateConstraintsString();
             if constraintsSql != "" sql += String(",\n") + constraintsSql;
             sql += "\n);";
             return sql;

@@ -1,6 +1,6 @@
 import "Srl/Console";
 import "Apm";
-Apm.importPackage("Alusus/Rows@0.5", { "Rows.alusus", "Drivers/Postgresql.alusus" });
+Apm.importPackage("Alusus/Rows@1.0", { "Rows.alusus", "Drivers/Postgresql.alusus" });
 
 use Rows;
 
@@ -21,11 +21,11 @@ func main {
     if !pgsql.exec("SELECT * FROM cars", true) {
         System.fail(1, pgsql.getLastError());
     }
-    def fieldsCount: int = pgsql.getColumnCount();
+    var fieldsCount: int = pgsql.getColumnCount();
     def i: int;
     while pgsql.fetchNextRow() {
         for i = 0, i < fieldsCount, ++i {
-            def val: String = pgsql.getValue(i);
+            var val: String = pgsql.getValue(i);
             Console.print("%s\t", val.buf);
         }
         Console.print("\n");

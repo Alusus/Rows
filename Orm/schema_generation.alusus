@@ -18,7 +18,7 @@
  */
 
 @merge module Rows {
-    func createTableForModel[Model: type](db: ref[Db]): SrdRef[Error] {
+    func createTableForModel[Model: type](db: ref[Db]): SRef[Error] {
         return db.exec(
             preprocess {
                 if !Spp.astMgr.insertAst(generateTable(Model~ast).obj) {
@@ -28,10 +28,10 @@
         ).error;
     }
 
-    func generateTable (classAst: ref[Node]): SrdRef[Node] {
+    func generateTable (classAst: ref[Node]): SRef[Node] {
         use Core.Basic;
-        def result: SrdRef[Node];
-        def columnResult: SrdRef[Node];
+        var result: SRef[Node];
+        var columnResult: SRef[Node];
         def columnResults: Spp.Ast.Block;
         def columnResultsContainer: DynContainerOf[columnResults, Node];
         def pkResults: List;
@@ -39,7 +39,7 @@
         def fkResults: Spp.Ast.Block;
         def fkResultsContainer: DynContainerOf[fkResults, Node];
 
-        def vars: Array[ref[Node]] = getVars(classAst, 0);
+        var vars: Array[ref[Node]] = getVars(classAst, 0);
 
         def i: int;
 
@@ -48,7 +48,7 @@
             def dataTypeParams: Array[String];
             if not getDbDataType(vars(i), dataTypeName, dataTypeParams) continue;
 
-            def columnName: String = getColumnName(vars(i));
+            var columnName: String = getColumnName(vars(i));
 
             if dataTypeParams.getLength() == 0 {
                 if !Spp.astMgr.buildAst(
@@ -152,7 +152,7 @@
                 if params.getLength() < 2 {
                     Spp.buildMgr.raiseBuildNotice("ROWS1005", 1, vars(i));
                 } else {
-                    def fkResult: SrdRef[Node];
+                    var fkResult: SRef[Node];
                     if !Spp.astMgr.buildAst(
                         (ast Rows.ForeignKey(
                             Srl.String("{{col}}"),
@@ -187,9 +187,9 @@
             (ast Rows.CreateTable().{
                 name = Srl.String("{{tableName}}");
                 notExists = true;
-                columns = Srl.Map[Srl.String, Srl.SrdRef[Rows.Column]]().columnDefs;
+                columns = Srl.Map[Srl.String, Srl.SRef[Rows.Column]]().columnDefs;
                 primaryKey = Srl.Array[Srl.String]({ pkColumns });
-                foreignKeys = Srl.Array[Srl.SrdRef[Rows.ForeignKey]](fkDefs);
+                foreignKeys = Srl.Array[Srl.SRef[Rows.ForeignKey]](fkDefs);
             }),
             AstTemplateMap()
                 .set(String("tableName"), Ast.Identifier(getTableName(classAst)))

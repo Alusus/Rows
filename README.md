@@ -10,7 +10,7 @@ We can install this library using the following statements:
 
 ```
 import "Apm";
-Apm.importPackage("Alusus/Rows@0.5", { "Rows.alusus", "<driver>" });
+Apm.importPackage("Alusus/Rows@1.0", { "Rows.alusus", "<driver>" });
 ```
 A driver name must be included in the second argument, unless if you are implementing your own DB
 driver. The driver lets you connect with a specific DB type. Rows does not automatically load all
@@ -20,7 +20,7 @@ forces the user to install system dependencies that he might not need.
 ### PostgreSQL
 
 ```
-Apm.importPackage("Alusus/Rows@0.5", { "Rows.alusus", "Drivers/Postgresql.alusus" });
+Apm.importPackage("Alusus/Rows@1.0", { "Rows.alusus", "Drivers/Postgresql.alusus" });
 use Rows;
 def db: Db(PostgresqlDriver(ConnectionParams().{
     dbName = "alusus";
@@ -33,7 +33,7 @@ def db: Db(PostgresqlDriver(ConnectionParams().{
 ### MySql
 
 ```
-Apm.importPackage("Alusus/Rows@0.5", { "Rows.alusus", "Drivers/Mysql.alusus" });
+Apm.importPackage("Alusus/Rows@1.0", { "Rows.alusus", "Drivers/Mysql.alusus" });
 use Rows;
 def db: Db(MysqlDriver(ConnectionParams().{
     dbName = "alusus";
@@ -46,7 +46,7 @@ def db: Db(MysqlDriver(ConnectionParams().{
 ### Sqlite
 
 ```
-Apm.importPackage("Alusus/Rows@0.5", { "Rows.alusus", "Drivers/Sqlite.alusus" });
+Apm.importPackage("Alusus/Rows@1.0", { "Rows.alusus", "Drivers/Sqlite.alusus" });
 use Rows;
 def db: Db(SqliteDriver(ConnectionParams().{
     dbName = "alusus.db";
@@ -59,7 +59,7 @@ def db: Db(SqliteDriver(ConnectionParams().{
 
 ```
 import "Apm";
-Apm.importPackage("Alusus/Rows@0.5", { "Rows.alusus", "Drivers/Mysql.alusus" });
+Apm.importPackage("Alusus/Rows@1.0", { "Rows.alusus", "Drivers/Mysql.alusus" });
 use Srl;
 use Rows;
 
@@ -81,7 +81,7 @@ if !!db.exec(CreateTable().{
     name = String("users");  // table name
     notExists = true;  // create it only if is not existed
     // columns information
-    columns = Map[String, SrdRef[Column]]().{
+    columns = Map[String, SRef[Column]]().{
         set(String("id"), Column().{
             dataType = IntDataType();
             notNull = true;
@@ -104,10 +104,10 @@ if !!db.exec(CreateTable().{
 
 // create another model
 // this model is linked to the first one by a foreign key
-def res: Possible[Int] = db.exec(CreateTable().{
+var res: Possible[Int] = db.exec(CreateTable().{
     name = String("roles");
     notExists = true;
-    columns = Map[String, SrdRef[Column]]().{
+    columns = Map[String, SRef[Column]]().{
         set(String("id"), Column().{
             dataType = IntDataType();
             notNull = true;
@@ -124,7 +124,7 @@ def res: Possible[Int] = db.exec(CreateTable().{
         });
     };
     primaryKey = String("id");
-    foreignKeys = Array[SrdRef[ForeignKey]]({
+    foreignKeys = Array[SRef[ForeignKey]]({
         ForeignKey(String("userId"), String("users"), String("id"))
     });
 });
@@ -141,7 +141,7 @@ def addresses: Array[String]({ String("Canada"), String("Syria"), String("KSA"),
 
 def i: Int;
 for i = 0, i < names.getLength(), ++i {
-    def res: Possible[Int] = db.exec(Insert().{
+    var res: Possible[Int] = db.exec(Insert().{
         table = String("users");
         columns = Array[String]({ String("id"), String("name"), String("address") });
         data = Array[String]({ String("15") + i, names(i), addresses(i)  });
@@ -163,8 +163,8 @@ if !!res {
 }
 data = res;
 
-def i: int = 0;
-def j: int = 0;
+var i: int = 0;
+var j: int = 0;
 for i = 0, i < data.getLength(), i = i + 1 {
     for j = 0, j < data(i).getLength(), j = j + 1 {
         Console.print(data(i)(j));
@@ -178,7 +178,7 @@ for i = 0, i < data.getLength(), i = i + 1 {
 
 ```
 import "Apm";
-Apm.importPackage("Alusus/Rows@0.5", { "Rows.alusus", "Drivers/Mysql.alusus" });
+Apm.importPackage("Alusus/Rows@1.0", { "Rows.alusus", "Drivers/Mysql.alusus" });
 use Srl;
 use Rows;
 
@@ -223,7 +223,7 @@ db.schemaBuilder[Car].migrate();
 // delete any previous rows in the model (from a previous execution of the code)
 db.from[Car].delete();
 
-def i: int=1
+var i: int=1
 for i = 1, i < 30, i = i+1 {
     def c: Car;
     c.id = i
@@ -235,8 +235,8 @@ for i = 1, i < 30, i = i+1 {
 Console.print("\n");
 
 // print the rows of the model to ensure everything as expected.
-func printRows (r: Array[SrdRef[Car]]) {
-    def k: int=0;
+func printRows (r: Array[SRef[Car]]) {
+    var k: int=0;
     for k = 0, k < r.getLength(), k = k+1 {
         Console.print(r(k).id);
         Console.print("\t\t");
@@ -326,11 +326,11 @@ or `Db.save` or `SchemaBuilder.migrate`.
 
 ```
 class ConnectionParams {
-    def dbName: String = "";
-    def userName: String = "";
-    def password: String = "";
-    def host: String = "";
-    def port: int = 0;
+    var dbName: String = "";
+    var userName: String = "";
+    var password: String = "";
+    var host: String = "";
+    var port: int = 0;
 }
 ```
 
@@ -339,7 +339,7 @@ This class contains the required information to connect to the database.
 #### dbName
 
 ```
-def dbName: String = "";
+var dbName: String = "";
 ```
 
 The name of the database to connect to.
@@ -347,7 +347,7 @@ The name of the database to connect to.
 #### userName
 
 ```
-def userName: String = "";
+var userName: String = "";
 ```
 
 The username for the database account.
@@ -355,7 +355,7 @@ The username for the database account.
 #### password
 
 ```
-def password: String = "";
+var password: String = "";
 ```
 
 The password for the database account.
@@ -363,7 +363,7 @@ The password for the database account.
 #### host
 
 ```
-def host: String = "";
+var host: String = "";
 ```
 
 The host address running the database.
@@ -371,7 +371,7 @@ The host address running the database.
 #### port
 
 ```
-def port: int = 0;
+var port: int = 0;
 ```
 
 The port on the host to access the database through.
@@ -382,9 +382,9 @@ The port on the host to access the database through.
 class CreateTable {
     handler this.name = String;
     handler this.notExists = Bool;
-    handler this.columns = Map[String, SrdRef[Column]];
+    handler this.columns = Map[String, SRef[Column]];
     handler this.primaryKey = Array[String];
-    handler this.foreignKeys = Array[SrdRef[ForeignKey]];
+    handler this.foreignKeys = Array[SRef[ForeignKey]];
 }
 ```
 
@@ -409,7 +409,7 @@ Specify if the model should only be created if it doesn't already exist.
 #### columns
 
 ```
-handler this.columns = Map[String, SrdRef[Column]];
+handler this.columns = Map[String, SRef[Column]];
 ```
 
 A map between column name and its information.
@@ -425,7 +425,7 @@ The primary key of the model.
 #### foreignKeys
 
 ```
-handler this.foreignKeys = Array[SrdRef[ForeignKey]];
+handler this.foreignKeys = Array[SRef[ForeignKey]];
 ```
 
 The foreign keys of the model.
@@ -606,7 +606,7 @@ The condition a row must satisfy in order to update it.
 
 ```
 class Column {
-    handler this.dataType = SrdRef[DataType];
+    handler this.dataType = SRef[DataType];
     handler this.notNull = Bool;
     handler this.unique = Bool;
     handler this.default = String;
@@ -619,7 +619,7 @@ This class holds the column information.
 #### dataType
 
 ```
-handler this.dataType = SrdRef[DataType];
+handler this.dataType = SRef[DataType];
 ```
 
 The type of data to store in the column.
@@ -663,7 +663,7 @@ class Query [Model: type] {
     handler [exp: ast] this.order:ref[this_type];
     @member macro where [this, condition];
     @member macro update [this, expression];
-    handler this.select(): Possible[Array[SrdRef[Model]]];
+    handler this.select(): Possible[Array[SRef[Model]]];
     handler this.save(model: ref[Model]): Possible[Int];
     handler this.delete(model: ref[Model]): Possible[Int];
 }
@@ -711,7 +711,7 @@ A macro to apply an update query on the model.
 #### select
 
 ```
-handler this.select(): Possible[Array[SrdRef[Model]]]
+handler this.select(): Possible[Array[SRef[Model]]]
 ```
 
 Used to retrieve rows from a model.
@@ -761,7 +761,7 @@ will try to compute the `and` operation first.
 
 ```
 class SchemaBuilder [schema: ast_ref] {
-    handler this.migrate(): SrdRef[Error];
+    handler this.migrate(): SRef[Error];
 }
 ```
 
@@ -773,7 +773,7 @@ by determining what migration functions are needed and running them.
 #### migrate
 
 ```
-handler this.migrate(): SrdRef[Error]
+handler this.migrate(): SRef[Error]
 ```
 
 Migrates the DB to the current version, or builds it from scratch if it doesn't exist.
@@ -787,7 +787,7 @@ functions have the following signature:
 
 ```
     @migration[1, 2]
-    function migrateFromV1ToV2(db: ref[Db]): SrdRef[Error];
+    function migrateFromV1ToV2(db: ref[Db]): SRef[Error];
 ```
 
 The upper migrator migrates from version 1 to version 2. You can also specify dependencies
@@ -797,7 +797,7 @@ For example:
 
 ```
     @migration[1, 2, { User: 3 }]
-    function migrateFromV1ToV2(db: ref[Db]): SrdRef[Error];
+    function migrateFromV1ToV2(db: ref[Db]): SRef[Error];
 ```
 
 The upper example tells `SchemaBuilder` to run this migration when the `User` model is at version 3. This makes sure that this migration is delayed until User is migrated to version 3, and it also makes sure any migration that migrates User from version 3 is delayed until this migration is executed. If multiple migrations are needed on a singletable before it reaches the latest version then `SchemaBuilder` will make sure to run all those migrations, and run them in the correct order.
@@ -870,14 +870,14 @@ Get the last error message.
 
 ```
 class Db {
-    def logging: Bool = true;
-    def reconnectionDelay: Word = 2000000; // 2 seconds
-    def reconnectionAttemptCount: Int = 3;
+    var logging: Bool = true;
+    var reconnectionDelay: Word = 2000000; // 2 seconds
+    var reconnectionAttemptCount: Int = 3;
 
-    handler this~init(d: SrdRef[Driver]);
-    handler this~init(initializer: closure(ref[SrdRef[Driver]]));
-    handler this.init(d: SrdRef[Driver]);
-    handler this.init(initializer: closure(ref[SrdRef[Driver]]));
+    handler this~init(d: SRef[Driver]);
+    handler this~init(initializer: closure(ref[SRef[Driver]]));
+    handler this.init(d: SRef[Driver]);
+    handler this.init(initializer: closure(ref[SRef[Driver]]));
     handler this.isConnected(): Bool;
     handler this.getLastError(): String;
     handler this.exec(select: ref[Select]): Possible[Array[Array[String]]];
@@ -922,8 +922,8 @@ The max number of reconnection retries before the library gives up and returns a
 #### ~init
 
 ```
-handler this~init(d: SrdRef[Driver])
-handler this~init(initializer: closure(ref[SrdRef[Driver]]))
+handler this~init(d: SRef[Driver])
+handler this~init(initializer: closure(ref[SRef[Driver]]))
 ```
 
 Initialize the database with the given driver. The closure version is used for supporting multi-threading, i.e. using the same `Db` object from multiple threads. The closure will be used to initialize a new driver for each new thread that uses the `Db` object.
@@ -931,8 +931,8 @@ Initialize the database with the given driver. The closure version is used for s
 #### init
 
 ```
-handler this.init(d: SrdRef[Driver])
-handler this.init(initializer: closure(ref[SrdRef[Driver]]))
+handler this.init(d: SRef[Driver])
+handler this.init(initializer: closure(ref[SRef[Driver]]))
 ```
 Initialize the database with the given driver. The closure version is used for supporting multi-threading.
 

@@ -52,8 +52,8 @@
         }
 
         handler this.generateSqlString(): String {
-            def sql: String = String("UPDATE ") + this._table + "\nSET ";
-            def i: int = 0;
+            var sql: String = String("UPDATE ") + this._table + "\nSET ";
+            var i: int = 0;
             for i = 0, i < this._data.getLength(), ++i {
                 sql += String("\"") + this._columns(i) + String("\" = ") + this._data(i).toString();
                 if i < this._data.getLength()-1 sql += ", " else sql += "\n";

@@ -45,10 +45,10 @@
         this(String("||")) = "&&";
     };
 
-    func generateWhere (obj: ref[Node]): SrdRef[Node] {
-        def result: SrdRef[Node];
-        def result2: SrdRef[Node];
-        def resultArray: Array[SrdRef[Node]];
+    func generateWhere (obj: ref[Node]): SRef[Node] {
+        var result: SRef[Node];
+        var result2: SRef[Node];
+        var resultArray: Array[SRef[Node]];
 
         if obj~ptr == 0 {
             System.fail(1, "generateWhere: obj is null.\n");
@@ -56,7 +56,7 @@
 
         if isDerivedFrom[obj, PrefixOperator] {
             def binding: ref[Binding](getInterface[obj, Binding]);
-            def operator: String = castRef[binding.getMember("type"), TiStr].value;
+            var operator: String = castRef[binding.getMember("type"), TiStr].value;
             if operator != "not" and operator != "!" {
                 Spp.buildMgr.raiseBuildNotice("SPPG1002", 1, obj);
             }
@@ -73,7 +73,7 @@
         } else if isDerivedFrom[obj, ComparisonOperator] or isDerivedFrom[obj, AssignmentOperator] {
             def binding: ref[Binding](getInterface[obj, Binding]);
             def mapContaining: ref[MapContaining[Node]](getInterface[obj, MapContaining[Node]]);
-            def operator: String = castRef[binding.getMember("type"), TiStr].value;
+            var operator: String = castRef[binding.getMember("type"), TiStr].value;
             if infixOperators(operator) == "" {
                 Spp.buildMgr.raiseBuildNotice("SPPG1002", 1, obj);
             } else {
@@ -158,7 +158,7 @@
         } else if isDerivedFrom[obj, LinkOperator] {
             def mapContaining: ref[MapContaining[Node]](getInterface[obj, MapContaining[Node]]);
             def binding: ref[Binding](getInterface[obj, Binding]);
-            def operator: String = castRef[binding.getMember("type"), TiStr].value;
+            var operator: String = castRef[binding.getMember("type"), TiStr].value;
             if operator == "::" {
                 if !Spp.astMgr.buildAst(
                     ast {
@@ -196,7 +196,7 @@
                 }
 
                 resultArray.add(result2);
-                def i: int =0;
+                var i: int =0;
                 for i=0 , i < containing.getElementCount()~cast[Int]-1 , i = i+1 {
                     if !Spp.astMgr.buildAst(
                         ast {
@@ -250,8 +250,8 @@
         return result;
     }
 
-    func generateOrder (obj: ref[Node]): SrdRef[Node] {
-        def result: SrdRef[Node];
+    func generateOrder (obj: ref[Node]): SRef[Node] {
+        var result: SRef[Node];
 
         if obj~ptr == 0 {
             System.fail(1, "generateOrder: obj is null.\n");
@@ -269,7 +269,7 @@
             }
         } else if isDerivedFrom[obj, PrefixOperator] {
             def binding: ref[Binding](getInterface[obj, Binding]);
-            def operator: String = castRef[binding.getMember("type"), TiStr].value;
+            var operator: String = castRef[binding.getMember("type"), TiStr].value;
             if operator != "-" {
                 Spp.buildMgr.raiseBuildNotice("SPPG1002", 1, obj);
             }
@@ -296,7 +296,7 @@
             result = generateOrder(container.getElement(0));
             def i: Int;
             for i = 1, i < container.getElementCount()~cast[Int], ++i {
-                def combinedResult: SrdRef[Node];
+                var combinedResult: SRef[Node];
                 if !Spp.astMgr.buildAst(
                     ast { prevResult; result; },
                     AstTemplateMap()
@@ -321,15 +321,15 @@
         return result;
     }
 
-    func generateUpdate (obj: ref[Node]): SrdRef[Node] {
-        def result: SrdRef[Node];
+    func generateUpdate (obj: ref[Node]): SRef[Node] {
+        var result: SRef[Node];
 
         if obj~ptr == 0 {
             System.fail(1, "generateUpdate: obj is null.\n");
         }
         if isDerivedFrom[obj, AssignmentOperator] {
             def binding: ref[Binding](getInterface[obj, Binding]);
-            def opType: String = castRef[binding.getMember("type"), Core.Basic.TiStr].value;
+            var opType: String = castRef[binding.getMember("type"), Core.Basic.TiStr].value;
             if opType == "=" {
                 def mapContainer: MapContainerOf[obj, Node];
                 if !Spp.astMgr.buildAst(
@@ -359,7 +359,7 @@
             result = generateUpdate(container.getElement(0));
             def i: Int;
             for i = 1, i < container.getElementCount()~cast[Int], ++i {
-                def combinedResult: SrdRef[Node];
+                var combinedResult: SRef[Node];
                 if !Spp.astMgr.buildAst(
                     ast { prevResult; result; },
                     AstTemplateMap()

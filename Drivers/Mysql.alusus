@@ -29,9 +29,9 @@ import "libmysqlclient.so.21";
         @injection def driver: Driver;
 
         def connectionParams: ConnectionParams;
-        def connection: ptr[Mysql.Connection] = 0;
+        var connection: ptr[Mysql.Connection] = 0;
         def connectionState: String;
-        def result: ptr[Mysql.Result] = 0;
+        var result: ptr[Mysql.Result] = 0;
         def row: Mysql.Row;
         // def field: ptr[Field];
 
@@ -47,11 +47,11 @@ import "libmysqlclient.so.21";
             }) });
         }
 
-        handler this_type(params: ref[ConnectionParams]): SrdRef[Driver] {
-            def d: SrdRef[MysqlDriver];
+        handler this_type(params: ref[ConnectionParams]): SRef[Driver] {
+            var d: SRef[MysqlDriver];
             d.construct();
             d.connect(params);
-            return castSrdRef[d, Driver];
+            return castSRef[d, Driver];
         }
 
         handler this~init() {

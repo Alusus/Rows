@@ -1,6 +1,6 @@
 import "Srl/Console";
 import "Apm";
-Apm.importPackage("Alusus/Rows@0.5", { "Rows.alusus", "Drivers/Mysql.alusus" });
+Apm.importPackage("Alusus/Rows@1.0", { "Rows.alusus", "Drivers/Mysql.alusus" });
 
 use Rows;
 
@@ -19,11 +19,11 @@ func main {
     if !mysql.exec("SELECT * FROM users", true) {
         Console.print("%s\n", mysql.getLastError() );
     }
-    def fieldsCount: int = mysql.getColumnCount();
+    var fieldsCount: int = mysql.getColumnCount();
     def i: int;
     while mysql.fetchNextRow() {
         for i = 0, i < fieldsCount, ++i {
-            def val: String = mysql.getValue(i);
+            var val: String = mysql.getValue(i);
             Console.print("%s\t", val.buf);
         }
         Console.print("\n");

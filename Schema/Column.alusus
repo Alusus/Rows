@@ -19,25 +19,25 @@
 
 @merge module Rows {
     class Column {
-        handler this_type(): SrdRef[Column] {
-            def c: SrdRef[Column];
+        handler this_type(): SRef[Column] {
+            var c: SRef[Column];
             c.construct();
             return c;
         }
 
-        def _dataType: SrdRef[DataType];
-        handler this.dataType = SrdRef[DataType] {
+        var _dataType: SRef[DataType];
+        handler this.dataType = SRef[DataType] {
             this._dataType = value;
             return this._dataType;
         }
 
-        def _notNull: Bool = false;
+        var _notNull: Bool = false;
         handler this.notNull = Bool {
             this._notNull = value;
             return this._notNull;
         }
 
-        def _unique: Bool = false;
+        var _unique: Bool = false;
         handler this.unique = Bool {
             this._unique = value;
             return this._unique;
@@ -56,7 +56,7 @@
         }
 
         handler this.generateSqlString(driver: ref[Driver]): String {
-            def str: String = this._dataType.generateSqlString(driver);
+            var str: String = this._dataType.generateSqlString(driver);
             if this._notNull str += " NOT NULL";
             if this._unique str += " UNIQUE";
             if this._default != "" {

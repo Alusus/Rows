@@ -2,23 +2,23 @@
     class Db {
         def DEFAULT_RECONNECTION_DELAY: 2000000; // 2 SEC IN microSeconds
 
-        def tlsDriver: Threading.ThreadLocal[SrdRef[Driver]];
-        def logging: Bool = true;
-        def reconnectionDelay: Word = DEFAULT_RECONNECTION_DELAY;
-        def reconnectionAttemptCount: Int = 3;
+        def tlsDriver: Threading.ThreadLocal[SRef[Driver]];
+        var logging: Bool = true;
+        var reconnectionDelay: Word = DEFAULT_RECONNECTION_DELAY;
+        var reconnectionAttemptCount: Int = 3;
 
         handler this~init() {}
-        handler this~init(d: SrdRef[Driver]) {
+        handler this~init(d: SRef[Driver]) {
             this.init(d);
         }
-        handler this~init(initializer: closure(ref[SrdRef[Driver]])) {
+        handler this~init(initializer: closure(ref[SRef[Driver]])) {
             this.init(initializer);
         }
 
-        handler this.init(d: SrdRef[Driver]) {
+        handler this.init(d: SRef[Driver]) {
             this.tlsDriver.value = d;
         }
-        handler this.init(initializer: closure(ref[SrdRef[Driver]])) {
+        handler this.init(initializer: closure(ref[SRef[Driver]])) {
             this.tlsDriver.initializer = initializer;
         }
 
@@ -76,8 +76,8 @@
                 if this.logging {
                     Console.print("%s>> Executing SQL:%s\n%s\n", Console.Style.FG_GREEN, Console.Style.RESET, sql.buf);
                 }
-                def success: Bool = this.driver.exec(sql, true);
-                def attempts: Int = this.reconnectionAttemptCount;
+                var success: Bool = this.driver.exec(sql, true);
+                var attempts: Int = this.reconnectionAttemptCount;
                 while not success and --attempts >= 0 and not this.driver.isConnected() {
                     System.sleep(this.reconnectionDelay);
                     if this.driver.connect(this.driver.getConnectionParams()) {
@@ -99,7 +99,7 @@
                     this.driver.releaseResult();
                     return Possible[Array[Array[Nullable[String]]]].success(result);
                 } else {
-                    def err: String = this.driver.getLastError();
+                    var err: String = this.driver.getLastError();
                     if this.logging {
                         Console.print("%s>> SQL Error:%s\n%s\n", Console.Style.FG_RED, Console.Style.RESET, err.buf);
                     }
@@ -117,8 +117,8 @@
             } else if !this.driver.isConnectionEstablished() {
 	            return Possible[Int].failure(Errors.dbNotConnected());
             } else {
-                def success: Bool = this.driver.exec(sql, false);
-                def attempts: Int = this.reconnectionAttemptCount;
+                var success: Bool = this.driver.exec(sql, false);
+                var attempts: Int = this.reconnectionAttemptCount;
                 while not success and --attempts >= 0 and not this.driver.isConnected() {
                     System.sleep(this.reconnectionDelay);
                     if this.driver.connect(this.driver.getConnectionParams()) {
@@ -126,11 +126,11 @@
                     }
                 }
                 if success {
-                    def result: Possible[Int] = Possible[Int].success(this.driver.getAffectedRowCount());
+                    var result: Possible[Int] = Possible[Int].success(this.driver.getAffectedRowCount());
                     this.driver.releaseResult();
                     return result;
                 } else {
-                    def err: String = this.driver.getLastError();
+                    var err: String = this.driver.getLastError();
                     if this.logging {
                         Console.print("%s>> SQL Error:%s\n%s\n", Console.Style.FG_RED, Console.Style.RESET, err.buf);
                     }

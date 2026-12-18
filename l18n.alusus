@@ -1,28 +1,28 @@
 if 1 {
-    Core.addLocalization("en", "ROWS1001", "Model class is missing the @model modifier.");
-    Core.addLocalization("ar", "ROWS1001", "صنف الجدول يفتقر للمبدل @جدول.");
+    Core.addStringLocalization("en", "ROWS1001", "Model class is missing the @model modifier.");
+    Core.addStringLocalization("ar", "ROWS1001", "صنف الجدول يفتقر للمبدل @جدول.");
 
-    Core.addLocalization("en", "ROWS1002", "Invalid model field data type.");
-    Core.addLocalization("ar", "ROWS1002", "صنف حقل الجدول غير صالح.");
+    Core.addStringLocalization("en", "ROWS1002", "Invalid model field data type.");
+    Core.addStringLocalization("ar", "ROWS1002", "صنف حقل الجدول غير صالح.");
 
-    Core.addLocalization("en", "ROWS1003", "Missing param for @default modifier.");
-    Core.addLocalization("ar", "ROWS1003", "المعطى مفقود للمبدل @مبدئي.");
+    Core.addStringLocalization("en", "ROWS1003", "Missing param for @default modifier.");
+    Core.addStringLocalization("ar", "ROWS1003", "المعطى مفقود للمبدل @مبدئي.");
 
-    Core.addLocalization("en", "ROWS1004", "Missing param for @check modifier.");
-    Core.addLocalization("ar", "ROWS1004", "المعطى مفقود للمبدل @تحقق.");
+    Core.addStringLocalization("en", "ROWS1004", "Missing param for @check modifier.");
+    Core.addStringLocalization("ar", "ROWS1004", "المعطى مفقود للمبدل @تحقق.");
 
-    Core.addLocalization("en", "ROWS1005", "Missing params for @foreignKey modifier.");
-    Core.addLocalization("ar", "ROWS1005", "المعطيات مفقودة للمبدل @فهرس_وصل.");
+    Core.addStringLocalization("en", "ROWS1005", "Missing params for @foreignKey modifier.");
+    Core.addStringLocalization("ar", "ROWS1005", "المعطيات مفقودة للمبدل @فهرس_وصل.");
 
-    Core.addLocalization("en", "ROWS1006", "Missing params for @model modifier.");
-    Core.addLocalization("ar", "ROWS1006", "المعطيات مفقودة للمبدل @جدول.");
+    Core.addStringLocalization("en", "ROWS1006", "Missing params for @model modifier.");
+    Core.addStringLocalization("ar", "ROWS1006", "المعطيات مفقودة للمبدل @جدول.");
 
-    Core.addLocalization("en", "ROWS1007", "Invalid param for @model modifier.");
-    Core.addLocalization("ar", "ROWS1007", "صنف معطى المبدل @جدول غير صالح.");
+    Core.addStringLocalization("en", "ROWS1007", "Invalid param for @model modifier.");
+    Core.addStringLocalization("ar", "ROWS1007", "صنف معطى المبدل @جدول غير صالح.");
 
-    Core.addLocalization("en", "ROWS1008", "Missing params for @migration modifier.");
-    Core.addLocalization("ar", "ROWS1008", "المعطيات مفقودة للمبدل @مواكبة.");
+    Core.addStringLocalization("en", "ROWS1008", "Missing params for @migration modifier.");
+    Core.addStringLocalization("ar", "ROWS1008", "المعطيات مفقودة للمبدل @مواكبة.");
 
-    Core.addLocalization("en", "ROWS1009", "Invalid param for @migration modifier.");
-    Core.addLocalization("ar", "ROWS1009", "صنف معطى المبدل @مواكبة غير صالح.");
+    Core.addStringLocalization("en", "ROWS1009", "Invalid param for @migration modifier.");
+    Core.addStringLocalization("ar", "ROWS1009", "صنف معطى المبدل @مواكبة غير صالح.");
 }

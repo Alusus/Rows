@@ -1,5 +1,5 @@
 import "Apm";
-Apm.importPackage("Alusus/Rows@0.5", { "Rows.alusus", "Drivers/Mysql.alusus" });
+Apm.importPackage("Alusus/Rows@1.0", { "Rows.alusus", "Drivers/Mysql.alusus" });
 use Srl;
 use Rows;
 
@@ -41,8 +41,8 @@ db.save[Book](c);
 
 Console.print("\n");
 
-func printRows (r: Array[SrdRef[Book]]) {
-    def k: int=0;
+func printRows (r: Array[SRef[Book]]) {
+    var k: int=0;
     for k = 0, k < r.getLength(), k = k+1 {
         Console.print(r(k).id);
         Console.print("\t\t");
@@ -51,7 +51,7 @@ func printRows (r: Array[SrdRef[Book]]) {
     }
 }
 
-def d: Array[SrdRef[Book]];
+var d: Array[SRef[Book]];
 d = db.from[Book].select();
 printRows(d);
 Console.print("\n");

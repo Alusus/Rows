@@ -1,5 +1,5 @@
 import "Apm";
-Apm.importPackage("Alusus/Rows@0.5", { "Rows.alusus", "Drivers/Mysql.alusus" });
+Apm.importPackage("Alusus/Rows@1.0", { "Rows.alusus", "Drivers/Mysql.alusus" });
 use Srl;
 use Rows;
 
@@ -22,7 +22,7 @@ if !!db.exec(Delete().{
 
 def i: Int;
 for i = 0, i < 4, ++i {
-    def res: Possible[Int] = db.exec(Delete().{
+    var res: Possible[Int] = db.exec(Delete().{
         table = String("users");
         condition("id=%i", 150+i);
     });

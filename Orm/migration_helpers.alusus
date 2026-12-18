@@ -54,11 +54,11 @@
             return;
         }
 
-        def skipDefaultMigration: Bool = false;
+        var skipDefaultMigration: Bool = false;
 
         // Insert manual migrations
         processModelBody(model);
-        def migrationFuncs: Array[ref[Node]] = Spp.astMgr.findElements(
+        var migrationFuncs: Array[ref[Node]] = Spp.astMgr.findElements(
             (ast elementType == "function" && metadata == "migration"),
             model,
             Spp.SeekerFlags.SKIP_OWNERS | Spp.SeekerFlags.SKIP_USES | Spp.SeekerFlags.SKIP_CHILDREN
@@ -78,8 +78,8 @@
                 Spp.buildMgr.raiseBuildNotice("ROWS1009", 1, migrationFuncs(i));
                 continue;
             }
-            def modelFromVersion: Int = String.parseInt(fromVersionLiteral.value.value);
-            def modelToVersion: Int = String.parseInt(toVersionLiteral.value.value);
+            var modelFromVersion: Int = String.parseInt(fromVersionLiteral.value.value);
+            var modelToVersion: Int = String.parseInt(toVersionLiteral.value.value);
             if modelFromVersion < 0 or modelToVersion <= 0 or modelToVersion <= modelFromVersion {
                 Spp.buildMgr.raiseBuildNotice("ROWS1009", 1, migrationFuncs(i));
                 continue;
@@ -106,10 +106,10 @@
 
         // Insert auto table generation migration, if needed.
         if not skipDefaultMigration {
-            def list: SrdRef[Ast.List] = newSrdObj[Ast.List];
+            var list: SRef[Ast.List] = newSObj[Ast.List];
             def listContainer: DynContainerOf[list.obj, Node];
             listContainer.addElement(Passage.create(model));
-            def instance: SrdRef[Node];
+            var instance: SRef[Node];
             Spp.astMgr.matchTemplateInstance(createTableForModel~ast~cast[ref[Spp.Ast.Template]], list.obj, instance);
             Spp.astMgr.insertAst(
                 (ast Migration().{
@@ -126,8 +126,8 @@
         }
     }
 
-    function buildModelMigrationDependencies(dependencies: ref[Node]): SrdRef[Node] {
-        def result: SrdRef[Node] = Spp.astMgr.buildAst((ast Map[String, Int]()), AstTemplateMap());
+    function buildModelMigrationDependencies(dependencies: ref[Node]): SRef[Node] {
+        var result: SRef[Node] = Spp.astMgr.buildAst((ast Map[String, Int]()), AstTemplateMap());
         if dependencies~ptr != 0 {
             if isDerivedFrom[dependencies, List] {
                 def container: ContainerOf[dependencies, Node];
@@ -152,7 +152,7 @@
         return result;
     }
 
-    function buildModelMigrationDependencyArgs(dependency: ref[Node]): SrdRef[Node] {
+    function buildModelMigrationDependencyArgs(dependency: ref[Node]): SRef[Node] {
         def linkOp: ref[Ast.LinkOperator](dynCastRef[dependency, Ast.LinkOperator]);
         if linkOp~ptr == 0 {
             Spp.buildMgr.raiseBuildNotice("ROWS1009", 1, dependency);
@@ -167,7 +167,7 @@
         );
     }
 
-    function buildModelVersionsMapSetStatements(obj: SrdRef[Node], astRef: ref[Node]): SrdRef[Node] {
+    function buildModelVersionsMapSetStatements(obj: SRef[Node], astRef: ref[Node]): SRef[Node] {
         if isDerivedFrom[astRef, List] {
             def container: ContainerOf[astRef, Node];
             def i: Word;
@@ -185,9 +185,9 @@
         }
     }
 
-    function buildModelVersionSetStatementArgs(modelRef: ref[Node]): SrdRef[Node] {
+    function buildModelVersionSetStatementArgs(modelRef: ref[Node]): SRef[Node] {
         def model: ref[Node](Spp.astMgr.traceType(modelRef));
-        if model~ptr == 0 return SrdRef[Node]();
+        if model~ptr == 0 return SRef[Node]();
         // We can skip validation since we are doing it previously in insertModelMigrations.
         def modifierParams: Array[ref[Node]];
         getMetadataParams(model, "model", modifierParams);
@@ -207,12 +207,12 @@
         def resultMigrations: Array[Migration];
         def i: Int;
         for i = 0, i < modelVersions.getLength(), ++i {
-            def currentVersion: Int = Int().{
-                def pos: Int = tableVersions.findPos(modelVersions.keyAt(i));
+            var currentVersion: Int = Int().{
+                var pos: Int = tableVersions.findPos(modelVersions.keyAt(i));
                 if pos == -1 this = 0 else this = tableVersions.valAt(pos);
             };
             while currentVersion != modelVersions.valAt(i) {
-                def migrationIndex: Int = findMigration(migrations, modelVersions.keyAt(i), currentVersion);
+                var migrationIndex: Int = findMigration(migrations, modelVersions.keyAt(i), currentVersion);
                 if migrationIndex == -1 {
                     return Possible[Array[Migration]].failure(
                         Errors.migrationMissing(modelVersions.keyAt(i), currentVersion)
@@ -228,8 +228,8 @@
     function findMigration(migrations: ref[Array[Migration]], tableName: String, fromVersion: Int): Int {
         // We will find the migration that migrates from fromVersion to the highest possible version.
         def i: Int;
-        def result: Int = -1;
-        def toVersion: Int = 0;
+        var result: Int = -1;
+        var toVersion: Int = 0;
         for i = 0, i < migrations.getLength(), ++i {
             if migrations(i).tableName == tableName
             and migrations(i).fromVersion == fromVersion
@@ -243,7 +243,7 @@
 
     function populateMigrationsDependencies(
         tableVersions: Map[String, Int], migrations: ref[Array[Migration]]
-    ): SrdRef[Error] {
+    ): SRef[Error] {
         def i: Int;
         for i = 0, i < migrations.getLength(), ++i {
             def j: Int;
@@ -251,11 +251,11 @@
                 migrations(i).tableDependencies(migrations(i).tableName) = migrations(i).fromVersion;
             }
             for j = 0, j < migrations(i).tableDependencies.getLength(), ++j {
-                def depTableName: String = migrations(i).tableDependencies.keyAt(j);
-                def depTableVersion: Int = migrations(i).tableDependencies.valAt(j);
-                def depVersionMet: Bool = false;
-                def currentVersion: Int = Int().{
-                    def pos: Int = tableVersions.findPos(depTableName);
+                var depTableName: String = migrations(i).tableDependencies.keyAt(j);
+                var depTableVersion: Int = migrations(i).tableDependencies.valAt(j);
+                var depVersionMet: Bool = false;
+                var currentVersion: Int = Int().{
+                    var pos: Int = tableVersions.findPos(depTableName);
                     if pos == -1 this = 0 else this = tableVersions.valAt(pos);
                 };
                 if depTableVersion == currentVersion {
@@ -289,7 +289,7 @@
                 }
             }
         }
-        return SrdRef[Error]();
+        return SRef[Error]();
     }
 
     function sortMigrations(migrations: ref[Array[Migration]]): Possible[Array[Migration]] {
@@ -315,14 +315,14 @@
 
         // Process the queue
         while zeroInDegreeQueue.getLength() > 0 {
-            def current: Int = zeroInDegreeQueue(0);
+            var current: Int = zeroInDegreeQueue(0);
             zeroInDegreeQueue.remove(0);
 
             sortedMigrations.add(migrations(current));
 
             // For each element that depends on the current one
             for i = 0, i < graph(current).getLength(), ++i {
-                def dependent: Int = graph(current)(i);
+                var dependent: Int = graph(current)(i);
                 inDegree(dependent) -= 1;
                 if inDegree(dependent) == 0 {
                     // This dependent has no more dependencies.

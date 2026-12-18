@@ -71,8 +71,8 @@
             });
         }
 
-        func parseRecord (data: Array[Nullable[String]]): SrdRef[Model] {
-            def model: SrdRef[Model];
+        func parseRecord (data: Array[Nullable[String]]): SRef[Model] {
+            var model: SRef[Model];
             model.construct();
             preprocess {
                 generateParsing(
@@ -96,8 +96,8 @@
         }
 
         handler this.setWhereForPrimaryKey(model: ref[Model]) {
-            def columns: Array[String] = getPrimaryColumnNames();
-            def data: Array[Value] = getRecordData[getPrimaryColumnVarNames](model);
+            var columns: Array[String] = getPrimaryColumnNames();
+            var data: Array[Value] = getRecordData[getPrimaryColumnVarNames](model);
             this.where = String("\"") + escapeString(columns(0)) + "\" = " + data(0).toString();
             def i: Int;
             for i = 1, i < columns.getLength(), ++i {
@@ -151,7 +151,7 @@
             }
         }
 
-        handler this.select(): Possible[Array[SrdRef[Model]]] {
+        handler this.select(): Possible[Array[SRef[Model]]] {
             def data: Array[Array[Nullable[String]]];
             this.db.exec(Select()~use_in(select) {
                 table = this.getTableName();
@@ -159,17 +159,17 @@
                 _condition = this.where;
                 orderBy = this.ordering;
             })~use_in (res) no_injection {
-                if !!res return Possible[Array[SrdRef[Model]]].failure(res.error);
+                if !!res return Possible[Array[SRef[Model]]].failure(res.error);
                 data = res;
             }
-            def models: Array[SrdRef[Model]];
-            def i: int =0;
+            var models: Array[SRef[Model]];
+            var i: int =0;
             for i = 0, i < data.getLength(), ++i {
-                def model: SrdRef[Model] = parseRecord(data(i));
+                var model: SRef[Model] = parseRecord(data(i));
                 model.db~no_deref = this.db;
                 models.add(model);
             }
-            return Possible[Array[SrdRef[Model]]].success(models);
+            return Possible[Array[SRef[Model]]].success(models);
         }
 
         handler this.save(model: ref[Model]): Possible[Int] {
@@ -184,7 +184,7 @@
                 });
             } else {
                 // Create a new record.
-                def res: Possible[Int] = this.db.exec(Insert()~use_in(insert) no_injection {
+                var res: Possible[Int] = this.db.exec(Insert()~use_in(insert) no_injection {
                     insert.table = this.getTableName();
                     insert.columns = getColumnNames();
                     insert.data = getRecordData(model);
@@ -196,7 +196,7 @@
 
         handler this.delete(model: ref[Model]): Possible[Int] {
             this.setWhereForPrimaryKey(model);
-            def res: Possible[Int] = this.delete();
+            var res: Possible[Int] = this.delete();
             if res model.db~ptr = 0;
             return res;
         }

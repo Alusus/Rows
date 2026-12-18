@@ -12,14 +12,14 @@
 
 ```
 اشمل "مـحا"؛
-مـحا.اشمل_حزمة("Alusus/Rows@0.5"، { "صـفوف.أسس"، "<المشغل>" })؛
+مـحا.اشمل_حزمة("Alusus/Rows@1.0"، { "صـفوف.أسس"، "<المشغل>" })؛
 ```
 
 <div dir=ltr>
 
 ```
 import "Apm";
-Apm.importPackage("Alusus/Rows@0.5", { "Rows.alusus", "<driver>" });
+Apm.importPackage("Alusus/Rows@1.0", { "Rows.alusus", "<driver>" });
 ```
 
 </div>
@@ -33,7 +33,7 @@ Apm.importPackage("Alusus/Rows@0.5", { "Rows.alusus", "<driver>" });
 ### قاعدة بيانات بوستغرس (PostgreSQL)
 
 ```
-مـحا.اشمل_حزمة("Alusus/Rows@0.5"، { "صـفوف.أسس"، "مـشغلات/بـوستغرس.أسس" })؛
+مـحا.اشمل_حزمة("Alusus/Rows@1.0"، { "صـفوف.أسس"، "مـشغلات/بـوستغرس.أسس" })؛
 استخدم صـفوف؛
 عرف قب: قـاعدة_بيانات(مـشغل_بوستغرس(مـعطيات_الاتصال().{
     اسم_قاعدة_البيانات = "alusus"؛
@@ -46,7 +46,7 @@ Apm.importPackage("Alusus/Rows@0.5", { "Rows.alusus", "<driver>" });
 <div dir=ltr>
 
 ```
-Apm.importPackage("Alusus/Rows@0.5", { "Rows.alusus", "Drivers/Postgresql.alusus" });
+Apm.importPackage("Alusus/Rows@1.0", { "Rows.alusus", "Drivers/Postgresql.alusus" });
 use Rows;
 def db: Db(PostgresqlDriver(ConnectionParams().{
     dbName = "alusus";
@@ -61,7 +61,7 @@ def db: Db(PostgresqlDriver(ConnectionParams().{
 ### قاعدة بيانات مايسكويل (MySQL)
 
 ```
-مـحا.اشمل_حزمة("Alusus/Rows@0.5"، { "صـفوف.أسس"، "مـشغلات/مـايسكويل.أسس" })؛
+مـحا.اشمل_حزمة("Alusus/Rows@1.0"، { "صـفوف.أسس"، "مـشغلات/مـايسكويل.أسس" })؛
 استخدم صـفوف؛
 عرف قب: قـاعدة_بيانات(مـشغل_مايسكويل(مـعطيات_الاتصال().{
     اسم_قاعدة_البيانات = "alusus"؛
@@ -74,7 +74,7 @@ def db: Db(PostgresqlDriver(ConnectionParams().{
 <div dir=ltr>
 
 ```
-Apm.importPackage("Alusus/Rows@0.5", { "Rows.alusus", "Drivers/Mysql.alusus" });
+Apm.importPackage("Alusus/Rows@1.0", { "Rows.alusus", "Drivers/Mysql.alusus" });
 use Rows;
 def db: Db(MysqlDriver(ConnectionParams().{
     dbName = "alusus";
@@ -89,7 +89,7 @@ def db: Db(MysqlDriver(ConnectionParams().{
 ### قاعدة بيانات سكويلايت (Sqlite)
 
 ```
-مـحا.اشمل_حزمة("Alusus/Rows@0.5"، { "صـفوف.أسس"، "مـشغلات/سـكويلايت.أسس" })؛
+مـحا.اشمل_حزمة("Alusus/Rows@1.0"، { "صـفوف.أسس"، "مـشغلات/سـكويلايت.أسس" })؛
 استخدم صـفوف؛
 عرف قب: قـاعدة_بيانات(مـشغل_سكويلايت(مـعطيات_الاتصال().{
     اسم_قاعدة_البيانات = "الأسس.قب"؛
@@ -99,7 +99,7 @@ def db: Db(MysqlDriver(ConnectionParams().{
 <div dir=ltr>
 
 ```
-Apm.importPackage("Alusus/Rows@0.5", { "Rows.alusus", "Drivers/Sqlite.alusus" });
+Apm.importPackage("Alusus/Rows@1.0", { "Rows.alusus", "Drivers/Sqlite.alusus" });
 use Rows;
 def db: Db(SqliteDriver(ConnectionParams().{
     dbName = "alusus.db";
@@ -116,10 +116,10 @@ def db: Db(SqliteDriver(ConnectionParams().{
 اشمل "مـتم/نـظام"؛
 اشمل "مـتم/نـص"؛
 اشمل "مـتم/مـصفوفة"؛
-اشمل "مـتم/تـطبيق"؛
+اشمل "مـتم/مـعجم"؛
 اشمل "مـتم/سندات"؛
 اشمل "مـحا"؛
-مـحا.اشمل_حزمة("Alusus/Rows@0.5"، { "صـفوف.أسس"، "مـشغلات/مـايسكويل.أسس" })؛
+مـحا.اشمل_حزمة("Alusus/Rows@1.0"، { "صـفوف.أسس"، "مـشغلات/مـايسكويل.أسس" })؛
 استخدم مـتم؛
 استخدم صـفوف؛
 
@@ -144,7 +144,7 @@ def db: Db(SqliteDriver(ConnectionParams().{
     // نريد إنشاءه فقط في حال لم يكن موجود مسبقاً
     جديد_فقط = 1؛
     // معلومات الحقول
-    الحقول = تـطبيق[نـص, سـندنا[حـقل]]().{
+    الحقول = مـعجم[نـص, سـندنا[حـقل]]().{
         حدد(نـص("id"), حـقل().{
             الصنف = صـنف_بيانات_صحيح()؛
             إلزامي = 1؛
@@ -169,10 +169,10 @@ def db: Db(SqliteDriver(ConnectionParams().{
 // ننشئ جدولا آخر
 
 // هذا الجدول مرتبط بالجدول الأول عبر فهرس_وصل
-عرف نتيجة: لـا_مضمون[صـحيح] = قب.نفذ(إنـشاء_جدول().{
+متغير نتيجة: لـا_مضمون[صـحيح] = قب.نفذ(إنـشاء_جدول().{
     الاسم = نـص("roles")؛
     جديد_فقط = 1؛
-    الحقول = تـطبيق[نـص, سـندنا[حـقل]]().{
+    الحقول = مـعجم[نـص, سـندنا[حـقل]]().{
         حدد(نـص("id"), حـقل().{
             الصنف = صـنف_بيانات_صحيح()؛
             إلزامي = 1؛
@@ -227,8 +227,8 @@ def db: Db(SqliteDriver(ConnectionParams().{
 }
 بيانات = نتيجة؛
 
-عرف ص: صحيح = 0؛
-عرف ع: صحيح = 0؛
+متغير ص: صحيح = 0؛
+متغير ع: صحيح = 0؛
 لكل ص = 0, ص < بيانات.هات_الطول(), ص = ص + 1 {
     لكل ع = 0, ع < بيانات(ص).هات_الطول(), ع = ع + 1 {
         طـرفية.اطبع(بيانات(ص)(ع))؛
@@ -243,7 +243,7 @@ def db: Db(SqliteDriver(ConnectionParams().{
 ```
 import "Srl/Possible";
 import "Apm";
-Apm.importPackage("Alusus/Rows@0.5", { "Rows.alusus", "Drivers/Mysql.alusus" });
+Apm.importPackage("Alusus/Rows@1.0", { "Rows.alusus", "Drivers/Mysql.alusus" });
 use Srl;
 use Rows;
 
@@ -265,7 +265,7 @@ if !!db.exec(CreateTable().{
     name = String("users");  // اسم الجدول
     notExists = true;  // نريد إنشاءه فقط في حال لم يكن موجود مسبقاً
     // معلومات الحقول
-    columns = Map[String, SrdRef[Column]]().{
+    columns = Map[String, SRef[Column]]().{
         set(String("id"), Column().{
             dataType = IntDataType();
             notNull = true;
@@ -288,10 +288,10 @@ if !!db.exec(CreateTable().{
 
 // ننشئ جدولا آخر
 // هذا الجدول مرتبط بالجدول الأول عبر فهرس_وصل
-def res: Possible[Int] = db.exec(CreateTable().{
+var res: Possible[Int] = db.exec(CreateTable().{
     name = String("roles");
     notExists = true;
-    columns = Map[String, SrdRef[Column]]().{
+    columns = Map[String, SRef[Column]]().{
         set(String("id"), Column().{
             dataType = IntDataType();
             notNull = true;
@@ -308,7 +308,7 @@ def res: Possible[Int] = db.exec(CreateTable().{
         });
     };
     primaryKey = String("id");
-    foreignKeys = Array[SrdRef[ForeignKey]]({
+    foreignKeys = Array[SRef[ForeignKey]]({
         ForeignKey(String("userId"), String("users"), String("id"))
     });
 });
@@ -326,7 +326,7 @@ def addresses: Array[String]({ String("Canada"), String("Syria"), String("KSA"),
 
 def i: Int;
 for i = 0, i < names.getLength(), ++i {
-    def res: Possible[Int] = db.exec(Insert().{
+    var res: Possible[Int] = db.exec(Insert().{
         table = String("users");
         columns = Array[String]({ String("id"), String("name"), String("address") });
         data = Array[String]({ String("15") + i, names(i), addresses(i)  });
@@ -348,8 +348,8 @@ if !!res {
 }
 data = res;
 
-def i: int = 0;
-def j: int = 0;
+var i: int = 0;
+var j: int = 0;
 for i = 0, i < data.getLength(), i = i + 1 {
     for j = 0, j < data(i).getLength(), j = j + 1 {
         Console.print(data(i)(j));
@@ -372,7 +372,7 @@ for i = 0, i < data.getLength(), i = i + 1 {
 اشمل "مـتم/نـظام"؛
 اشمل "مـتم/سندات"؛
 اشمل "مـحا"؛
-مـحا.اشمل_حزمة("Alusus/Rows@0.5"، { "صـفوف.أسس"، "مـشغلات/مـايسكويل.أسس" })؛
+مـحا.اشمل_حزمة("Alusus/Rows@1.0"، { "صـفوف.أسس"، "مـشغلات/مـايسكويل.أسس" })؛
 استخدم مـتم؛
 استخدم صـفوف؛
 
@@ -424,7 +424,7 @@ for i = 0, i < data.getLength(), i = i + 1 {
 // نقوم بحذف أي بيانات موجودة مسبقاً (في حال نفذنا الكود أكثر من مرة)
 قب.من[سـيارة].احذف()؛
 
-عرف ع: صحيح=1
+متغير ع: صحيح=1
 لكل ع = 1، ع < 30، ع = ع+1 {
     عرف س: سـيارة؛
     س.المعرف = ع
@@ -437,7 +437,7 @@ for i = 0, i < data.getLength(), i = i + 1 {
 
 // نقوم بطباعة محتويات الجدول للتأكد أن كل شيء كما نريد.
 دالة اطبع_حقولا(ح: مـصفوفة[سـندنا[سـيارة]]) {
-    عرف ك: صحيح = 0؛
+    متغير ك: صحيح = 0؛
     لكل ك = 0، ك < ح.هات_الطول()، ك = ك+1 {
         طـرفية.اطبع(ح(ك).المعرف)؛
         طـرفية.اطبع("\t\t")؛
@@ -453,7 +453,7 @@ for i = 0, i < data.getLength(), i = i + 1 {
 
 ```
 import "Apm";
-Apm.importPackage("Alusus/Rows@0.5", { "Rows.alusus", "Drivers/Mysql.alusus" });
+Apm.importPackage("Alusus/Rows@1.0", { "Rows.alusus", "Drivers/Mysql.alusus" });
 use Srl;
 use Rows;
 
@@ -498,7 +498,7 @@ db.schemaBuilder[Car].create();
 // نقوم بحذف أي بيانات موجودة مسبقاً (في حال نفذنا الكود أكثر من مرة)
 db.from[Car].delete();
 
-def i: int=1
+var i: int=1
 for i = 1, i < 30, i = i+1 {
     def c: Car;
     c.id = i
@@ -510,8 +510,8 @@ for i = 1, i < 30, i = i+1 {
 Console.print("\n");
 
 // نقوم بطباعة محتويات الجدول للتأكد أن كل شيء كما نريد.
-func printRows (r: Array[SrdRef[Car]]) {
-    def k: int=0;
+func printRows (r: Array[SRef[Car]]) {
+    var k: int=0;
     for k = 0, k < r.getLength(), k = k+1 {
         Console.print(r(k).id);
         Console.print("\t\t");
@@ -634,11 +634,11 @@ class Car {
 
 ```
 صنف مـعطيات_الاتصال {
-    عرف اسم_قاعدة_البيانات: نـص = ""؛
-    عرف اسم_المستخدم: نـص = ""؛
-    عرف كلمة_السر: نـص = ""؛
-    عرف عنوان_الخادم: نـص = ""؛
-    عرف المنفذ: نـص = ""؛
+    متغير اسم_قاعدة_البيانات: نـص = ""؛
+    متغير اسم_المستخدم: نـص = ""؛
+    متغير كلمة_السر: نـص = ""؛
+    متغير عنوان_الخادم: نـص = ""؛
+    متغير المنفذ: نـص = ""؛
 }
 ```
 
@@ -646,11 +646,11 @@ class Car {
 
 ```
 class ConnectionParams {
-    def dbName: String = "";
-    def userName: String = "";
-    def password: String = "";
-    def host: String = "";
-    def port: int = 0;
+    var dbName: String = "";
+    var userName: String = "";
+    var password: String = "";
+    var host: String = "";
+    var port: int = 0;
 }
 ```
 
@@ -661,13 +661,13 @@ class ConnectionParams {
 ####  اسم_قاعدة_البيانات (dbName)
 
 ```
-عرف اسم_قاعدة_البيانات: نـص = ""
+متغير اسم_قاعدة_البيانات: نـص = ""
 ```
 
 <div dir=ltr>
 
 ```
-def dbName: String = ""
+var dbName: String = ""
 ```
 
 </div>
@@ -677,13 +677,13 @@ def dbName: String = ""
 #### اسم_المستخدم (userName)
 
 ```
-عرف اسم_المستخدم: نـص = ""
+متغير اسم_المستخدم: نـص = ""
 ```
 
 <div dir=ltr>
 
 ```
-def userName: String = ""
+var userName: String = ""
 ```
 
 </div>
@@ -693,13 +693,13 @@ def userName: String = ""
 #### كلمة_السر (password)
 
 ```
-عرف كلمة_السر: نـص = ""
+متغير كلمة_السر: نـص = ""
 ```
 
 <div dir=ltr>
 
 ```
-def password: String = ""
+var password: String = ""
 ```
 
 </div>
@@ -709,13 +709,13 @@ def password: String = ""
 #### عنوان_الخادم (host) 
 
 ```
-  عرف عنوان_الخادم: نـص = ""
+  متغير عنوان_الخادم: نـص = ""
 ```
 
 <div dir=ltr>
 
 ```
-def host: String = ""
+var host: String = ""
 ```
 
 </div>
@@ -725,13 +725,13 @@ def host: String = ""
 ####  المنفذ (port)
 
 ```
-عرف المنفذ: صحيح = 0
+متغير المنفذ: صحيح = 0
 ```
 
 <div dir=ltr>
 
 ```
-def port: int = 0
+var port: int = 0
 ```
 
 </div>
@@ -744,7 +744,7 @@ def port: int = 0
 صنف إنـشاء_جدول {
     عملية هذا.الاسم = نـص؛
     عملية هذا.جديد_فقط = ثـنائي؛
-    عملية هذا.الحقول = تـطبيق[نـص، سـندنا[حـقل]]؛
+    عملية هذا.الحقول = مـعجم[نـص، سـندنا[حـقل]]؛
     عملية هذا.الفهرس_الرئيسي = مـصفوفة[نـص]؛
     عملية هذا.فهارس_الوصل = مـصفوفة[سـندنا[فـهرس_وصل]]؛
 }
@@ -756,9 +756,9 @@ def port: int = 0
 class CreateTable {
     handler this.name = String;
     handler this.notExists = Bool;
-    handler this.columns = Map[String, SrdRef[Column]];
+    handler this.columns = Map[String, SRef[Column]];
     handler this.primaryKey = Array[String];
-    handler this.foreignKeys = Array[SrdRef[ForeignKey]];
+    handler this.foreignKeys = Array[SRef[ForeignKey]];
 }
 ```
 
@@ -801,18 +801,18 @@ handler this.notExists = Bool;
 #### الحقول (columns)
 
 ```
-عملية هذا.الحقول = تـطبيق[نـص، سـندنا[حـقل]]؛
+عملية هذا.الحقول = مـعجم[نـص، سـندنا[حـقل]]؛
 ```
 
 <div dir=ltr>
 
 ```
-handler this.columns = Map[String, SrdRef[Column]];
+handler this.columns = Map[String, SRef[Column]];
 ```
 
 </div>
 
-تـطبيق يربط بين اسم حقل و المعلومات الخاص به ضمن الصنف `Column`.
+مـعجم يربط بين اسم حقل و المعلومات الخاص به ضمن الصنف `Column`.
 
 #### الفهرس_الرئيسي (primaryKey)
 
@@ -839,7 +839,7 @@ handler this.primaryKey = Array[String];
 <div dir=ltr>
 
 ```
-handler this.foreignKeys = Array[SrdRef[ForeignKey]];
+handler this.foreignKeys = Array[SRef[ForeignKey]];
 ```
 
 </div>
@@ -1208,7 +1208,7 @@ handler this.condition(statement: CharsPtr, args: ...any);
 
 ```
 class Column {
-    handler this.dataType = SrdRef[DataType];
+    handler this.dataType = SRef[DataType];
     handler this.notNull = Bool;
     handler this.unique = Bool;
     handler this.default = String;
@@ -1229,7 +1229,7 @@ class Column {
 <div dir=ltr>
 
 ```
-handler this.dataType = SrdRef[DataType];
+handler this.dataType = SRef[DataType];
 ```
 
 </div>
@@ -1320,7 +1320,7 @@ class Query [Model: type] {
     handler [exp: ast] this.order: ref[this_type];
     @member macro where [this, condition];
     @member macro update [this, expression];
-    handler this.select(): Possible[Array[SrdRef[Model]]];
+    handler this.select(): Possible[Array[SRef[Model]]];
     handler this.save(model: ref[Model]): Possible[Int];
     handler this.delete(model: ref[Model]): Possible[Int];
 }
@@ -1410,7 +1410,7 @@ handler [exp: ast] this.order:ref[this_type];
 <div dir=ltr>
 
 ```
-handler this.select(): Possible[Array[SrdRef[Model]]];
+handler this.select(): Possible[Array[SRef[Model]]];
 ```
 
 </div>
@@ -1505,7 +1505,7 @@ d = db.from[Car].where[(name :: "Car %") and price < maxPrice].select();
 
 ```
 class SchemaBuilder [schema: ast_ref] {
-    handler this.migrate(): SrdRef[Error];
+    handler this.migrate(): SRef[Error];
 }
 ```
 
@@ -1525,7 +1525,7 @@ class SchemaBuilder [schema: ast_ref] {
 <div dir=ltr>
 
 ```
-handler this.migrate(): SrdRef[Error];
+handler this.migrate(): SRef[Error];
 ```
 
 </div>
@@ -1547,7 +1547,7 @@ handler this.migrate(): SrdRef[Error];
 
 ```
 @migration[1, 2]
-function migrateFromV1ToV2(db: ref[Db]): SrdRef[Error];
+function migrateFromV1ToV2(db: ref[Db]): SRef[Error];
 ```
 
 </div>
@@ -1566,7 +1566,7 @@ function migrateFromV1ToV2(db: ref[Db]): SrdRef[Error];
 
 ```
 @migration[1, 2, { User: 3 }]
-function migrateFromV1ToV2(db: ref[Db]): SrdRef[Error];
+function migrateFromV1ToV2(db: ref[Db]): SRef[Error];
 ```
 
 </div>
@@ -1712,9 +1712,9 @@ handler this.getLastError(): String as_ptr;
 
 ```
 صنف قـاعدة_بيانات {
-    عرف تدوين: ثـنائي = 1؛
-    عرف انتظار_إعادة_الاتصال: طـبيعي = 2000000؛ // ثانيتان
-    عرف عدد_محاولات_إعادة_الاتصال: صـحيح = 3؛
+    متغير تدوين: ثـنائي = 1؛
+    متغير انتظار_إعادة_الاتصال: طـبيعي = 2000000؛ // ثانيتان
+    متغير عدد_محاولات_إعادة_الاتصال: صـحيح = 3؛
 
     عملية هذا~هيئ(م: سـندنا[مـشغل])؛
     عملية هذا~هيئ(مهيئ: مغلفة(سند[سـندنا[مـشغل]]))؛
@@ -1739,14 +1739,14 @@ handler this.getLastError(): String as_ptr;
 
 ```
 class Db {
-    def logging: Bool = true;
-    def reconnectionDelay: Word = 2000000; // 2 seconds
-    def reconnectionAttemptCount: Int = 3;
+    var logging: Bool = true;
+    var reconnectionDelay: Word = 2000000; // 2 seconds
+    var reconnectionAttemptCount: Int = 3;
 
-    handler this~init(d: SrdRef[Driver]);
-    handler this~init(initializer: closure(ref[SrdRef[Driver]]));
-    handler this.init(d: SrdRef[Driver]);
-    handler this.init(initializer: closure(ref[SrdRef[Driver]]));
+    handler this~init(d: SRef[Driver]);
+    handler this~init(initializer: closure(ref[SRef[Driver]]));
+    handler this.init(d: SRef[Driver]);
+    handler this.init(initializer: closure(ref[SRef[Driver]]));
     handler this.isConnected(): Bool;
     handler this.getLastError(): String;
     handler this.exec(select: ref[Select]): Possible[Array[Array[String]]];
@@ -1826,8 +1826,8 @@ db.reconnectionAttemptCount: Int;
 <div dir=ltr>
 
 ```
-handler this~init(d: SrdRef[Driver]);
-handler this~init(initializer: closure(ref[SrdRef[Driver]]));
+handler this~init(d: SRef[Driver]);
+handler this~init(initializer: closure(ref[SRef[Driver]]));
 ```
 
 </div>
@@ -1846,8 +1846,8 @@ handler this~init(initializer: closure(ref[SrdRef[Driver]]));
 <div dir=ltr>
 
 ```
-handler this.init(d: SrdRef[Driver]);
-handler this.init(initializer: closure(ref[SrdRef[Driver]]));
+handler this.init(d: SRef[Driver]);
+handler this.init(initializer: closure(ref[SRef[Driver]]));
 ```
 
 </div>

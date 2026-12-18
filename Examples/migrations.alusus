@@ -1,5 +1,5 @@
 import "Apm";
-Apm.importPackage("Alusus/Rows@0.5", { "Rows.alusus", "Drivers/Postgresql.alusus" });
+Apm.importPackage("Alusus/Rows@1.0", { "Rows.alusus", "Drivers/Postgresql.alusus" });
 use Srl;
 use Rows;
 
@@ -21,7 +21,7 @@ function resetDb() {
 }
 
 function dumpData(sql: CharsPtr) {
-    def result: Possible[Array[Array[Nullable[String]]]] = db.execSelect(sql);
+    var result: Possible[Array[Array[Nullable[String]]]] = db.execSelect(sql);
     def i: Int;
     for i = 0, i < result.getLength(), ++i {
         def j: Int;
@@ -105,7 +105,7 @@ module Test2 {
         def year: Int;
 
         @migration[1, 2]
-        function migrate1To2(db: ref[Db]): SrdRef[Error] {
+        function migrate1To2(db: ref[Db]): SRef[Error] {
             return db.exec("alter table vehicles add column year integer").error;
         }
     }
@@ -146,12 +146,12 @@ module Test3 {
         def year: Int;
 
         @migration[2, 3, { Price: 1 }]
-        function migrate2To3(db: ref[Db]): SrdRef[Error] {
+        function migrate2To3(db: ref[Db]): SRef[Error] {
             return db.exec("insert into prices select id as price_id, the_price as price from vehicles").error;
         }
 
         @migration[3, 4]
-        function migrate3To4(db: ref[Db]): SrdRef[Error] {
+        function migrate3To4(db: ref[Db]): SRef[Error] {
             return db.exec("alter table vehicles drop column the_price").error;
         }
     }
@@ -206,12 +206,12 @@ module Test4 {
         def year: Int;
 
         @migration[2, 3, { Price: 1 }]
-        function migrate2To3(db: ref[Db]): SrdRef[Error] {
+        function migrate2To3(db: ref[Db]): SRef[Error] {
             return db.exec("insert into prices select id as price_id, the_price as price from vehicles").error;
         }
 
         @migration[3, 4]
-        function migrate3To4(db: ref[Db]): SrdRef[Error] {
+        function migrate3To4(db: ref[Db]): SRef[Error] {
             return db.exec("alter table vehicles drop column the_price").error;
         }
     }
@@ -234,7 +234,7 @@ module Test4 {
     @model["price_update", 1]
     class PriceUpdate {
         @migration[0, 1, { Vehicle: 2 }]
-        function migrate0To1(db: ref[Db]): SrdRef[Error] {
+        function migrate0To1(db: ref[Db]): SRef[Error] {
             return db.exec("update vehicles set the_price=the_price + 50").error;
         }
     }
@@ -294,12 +294,12 @@ module Test5 {
         def year: Int;
 
         @migration[2, 3, { Price: 1 }]
-        function migrate2To3(db: ref[Db]): SrdRef[Error] {
+        function migrate2To3(db: ref[Db]): SRef[Error] {
             return db.exec("insert into prices select id as price_id, the_price as price from vehicles").error;
         }
 
         @migration[3, 4]
-        function migrate3To4(db: ref[Db]): SrdRef[Error] {
+        function migrate3To4(db: ref[Db]): SRef[Error] {
             return db.exec("alter table vehicles drop column the_price").error;
         }
     }
@@ -352,7 +352,7 @@ module Test6 {
         def year: Int;
 
         @migration[4, 5, { Price: 2 }]
-        function migrate4To5(db: ref[Db]): SrdRef[Error] {
+        function migrate4To5(db: ref[Db]): SRef[Error] {
             return db.exec("select 1").error;
         }
     }
@@ -372,7 +372,7 @@ module Test6 {
         def price: Float;
 
         @migration[1, 2, { Vehicle: 5 }]
-        function migrate1To2(db: ref[Db]): SrdRef[Error] {
+        function migrate1To2(db: ref[Db]): SRef[Error] {
             return db.exec("select 1").error;
         }
     }

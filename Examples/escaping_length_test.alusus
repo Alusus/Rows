@@ -1,5 +1,5 @@
 import "Apm";
-Apm.importPackage("Alusus/Rows@0.5", { "Rows.alusus" });
+Apm.importPackage("Alusus/Rows@1.0", { "Rows.alusus" });
 use Srl;
 use Rows;
 
@@ -8,11 +8,11 @@ use Rows;
 // use the former to size the buffer passed to the latter. A shorter length
 // would mean a buffer overflow.
 func check (label: ptr[Char], input: ptr[Char], stopAtPlaceholder: Bool) {
-    def calculatedLength: ArchInt = Rows.getEscapedStringLength(input, stopAtPlaceholder);
+    var calculatedLength: ArchInt = Rows.getEscapedStringLength(input, stopAtPlaceholder);
     def output: String;
     output.alloc(calculatedLength);
     Rows.escapeString(input, output.buf, stopAtPlaceholder);
-    def actualLength: ArchInt = output.getLength();
+    var actualLength: ArchInt = output.getLength();
 
     Console.print(
         "%s | stopAtPlaceholder=%d | calculatedLength=%d | actualLength=%d | output=\"%s\" | ",

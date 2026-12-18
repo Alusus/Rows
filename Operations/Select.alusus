@@ -40,7 +40,7 @@
             return this._table;
         }
 
-        def _fields: String = "*";
+        var _fields: String = "*";
         handler this.fields = Array[String] {
             if value.getLength() == 0 {
                 this._fields = "*";
@@ -91,7 +91,7 @@
         }
 
         handler this.generateSqlString(): String {
-            def sql: String = String("SELECT ") + this._fields + "\n" + "FROM " + this._table;
+            var sql: String = String("SELECT ") + this._fields + "\n" + "FROM " + this._table;
             if this._condition != "" {
                 sql += String("\nWHERE ") + this._condition;
             }

@@ -31,10 +31,10 @@
         handler (this:DataType).generateSqlString(driver: ref[Driver]): String set_ptr {
             return driver.mapDataType(String(1, "IntDataType"));
         }
-        handler this_type(): SrdRef[DataType] {
-            def d: SrdRef[IntDataType];
+        handler this_type(): SRef[DataType] {
+            var d: SRef[IntDataType];
             d.construct();
-            return castSrdRef[d, DataType];
+            return castSRef[d, DataType];
         }
 
         // Modifier handler
@@ -51,10 +51,10 @@
         handler (this:DataType).generateSqlString(driver: ref[Driver]): String set_ptr {
             return driver.mapDataType(String(1, "BigIntDataType"));
         }
-        handler this_type(): SrdRef[DataType] {
-            def d: SrdRef[BigIntDataType];
+        handler this_type(): SRef[DataType] {
+            var d: SRef[BigIntDataType];
             d.construct();
-            return castSrdRef[d, DataType];
+            return castSRef[d, DataType];
         }
 
         // Modifier handler
@@ -71,10 +71,10 @@
         handler (this:DataType).generateSqlString(driver: ref[Driver]): String set_ptr {
             return driver.mapDataType(String(1, "SmallIntDataType"));
         }
-        handler this_type(): SrdRef[DataType] {
-            def d: SrdRef[SmallIntDataType];
+        handler this_type(): SRef[DataType] {
+            var d: SRef[SmallIntDataType];
             d.construct();
-            return castSrdRef[d, DataType];
+            return castSRef[d, DataType];
         }
 
         // Modifier handler
@@ -91,10 +91,10 @@
         handler (this:DataType).generateSqlString(driver: ref[Driver]): String set_ptr {
             return driver.mapDataType(String(1, "TinyIntDataType"));
         }
-        handler this_type(): SrdRef[DataType] {
-            def d: SrdRef[TinyIntDataType];
+        handler this_type(): SRef[DataType] {
+            var d: SRef[TinyIntDataType];
             d.construct();
-            return castSrdRef[d, DataType];
+            return castSRef[d, DataType];
         }
 
         // Modifier handler
@@ -111,10 +111,10 @@
         handler (this:DataType).generateSqlString(driver: ref[Driver]): String set_ptr {
             return driver.mapDataType(String(1, "BoolDataType"));
         }
-        handler this_type(): SrdRef[DataType] {
-            def d: SrdRef[BoolDataType];
+        handler this_type(): SRef[DataType] {
+            var d: SRef[BoolDataType];
             d.construct();
-            return castSrdRef[d, DataType];
+            return castSRef[d, DataType];
         }
 
         // Modifier handler
@@ -131,10 +131,10 @@
         handler (this:DataType).generateSqlString(driver: ref[Driver]): String set_ptr {
             return driver.mapDataType(String(1, "RealDataType"));
         }
-        handler this_type(): SrdRef[DataType] {
-            def d: SrdRef[RealDataType];
+        handler this_type(): SRef[DataType] {
+            var d: SRef[RealDataType];
             d.construct();
-            return castSrdRef[d, DataType];
+            return castSRef[d, DataType];
         }
 
         // Modifier handler
@@ -151,10 +151,10 @@
         handler (this:DataType).generateSqlString(driver: ref[Driver]): String set_ptr {
             return driver.mapDataType(String(1, "FloatDataType"));
         }
-        handler this_type(): SrdRef[DataType] {
-            def d: SrdRef[FloatDataType];
+        handler this_type(): SRef[DataType] {
+            var d: SRef[FloatDataType];
             d.construct();
-            return castSrdRef[d, DataType];
+            return castSRef[d, DataType];
         }
 
         // Modifier handler
@@ -171,10 +171,10 @@
         handler (this:DataType).generateSqlString(driver: ref[Driver]): String set_ptr {
             return driver.mapDataType(String(1, "DecimalDataType"));
         }
-        handler this_type(): SrdRef[DataType] {
-            def d: SrdRef[DecimalDataType];
+        handler this_type(): SRef[DataType] {
+            var d: SRef[DecimalDataType];
             d.construct();
-            return castSrdRef[d, DataType];
+            return castSRef[d, DataType];
         }
 
         // Modifier handler
@@ -191,10 +191,10 @@
         handler (this:DataType).generateSqlString(driver: ref[Driver]): String set_ptr {
             return driver.mapDataType(String(1, "XmlDataType"));
         }
-        handler this_type(): SrdRef[DataType] {
-            def d: SrdRef[XmlDataType];
+        handler this_type(): SRef[DataType] {
+            var d: SRef[XmlDataType];
             d.construct();
-            return castSrdRef[d, DataType];
+            return castSRef[d, DataType];
         }
 
         // Modifier handler
@@ -205,7 +205,7 @@
 
     class VarCharDataType {
         @injection def dataType: DataType;
-        def length: int = 50;
+        var length: int = 50;
 
         handler this~init() {}
 
@@ -221,13 +221,13 @@
             return driver.mapDataType(String(1, "VarCharDataType")) + "(" + this.length + ")";
         }
 
-        handler this_type(length: int): SrdRef[DataType] {
-            def d: SrdRef[VarCharDataType];
+        handler this_type(length: int): SRef[DataType] {
+            var d: SRef[VarCharDataType];
             d.construct();
             d.length = length;
-            return castSrdRef[d, DataType];
+            return castSRef[d, DataType];
         }
-        handler this_type(): SrdRef[DataType] {
+        handler this_type(): SRef[DataType] {
             return VarCharDataType(50);
         }
 
@@ -239,7 +239,7 @@
 
     class CharDataType {
         @injection def dataType: DataType;
-        def length: int = 1;
+        var length: int = 1;
 
         handler this~init() {}
 
@@ -255,17 +255,17 @@
             return driver.mapDataType(String(1, "CharDataType")) + "(" + this.length + ")";
         }
 
-        handler this_type(length: int): SrdRef[DataType] {
-            def d: SrdRef[CharDataType];
+        handler this_type(length: int): SRef[DataType] {
+            var d: SRef[CharDataType];
             d.construct();
             d.length = length;
-            return castSrdRef[d, DataType];
+            return castSRef[d, DataType];
         }
     }
 
     class TextDataType {
         @injection def dataType: DataType;
-        def length: int = -1;
+        var length: int = -1;
 
         handler this~init() {}
 
@@ -282,17 +282,17 @@
             else return driver.mapDataType(String(1, "TextDataType")) + "(" + this.length + ")";
         }
 
-        handler this_type(): SrdRef[DataType] {
-            def d: SrdRef[TextDataType];
+        handler this_type(): SRef[DataType] {
+            var d: SRef[TextDataType];
             d.construct();
-            return castSrdRef[d, DataType];
+            return castSRef[d, DataType];
         }
 
-        handler this_type(length: int): SrdRef[DataType] {
-            def d: SrdRef[TextDataType];
+        handler this_type(length: int): SRef[DataType] {
+            var d: SRef[TextDataType];
             d.construct();
             d.length = length;
-            return castSrdRef[d, DataType];
+            return castSRef[d, DataType];
         }
 
         // Modifier handler
@@ -309,10 +309,10 @@
         handler (this:DataType).generateSqlString(driver: ref[Driver]): String set_ptr {
             return driver.mapDataType(String(1, "DateDataType"));
         }
-        handler this_type(): SrdRef[DataType] {
-            def d: SrdRef[DateDataType];
+        handler this_type(): SRef[DataType] {
+            var d: SRef[DateDataType];
             d.construct();
-            return castSrdRef[d, DataType];
+            return castSRef[d, DataType];
         }
 
         // Modifier handler
@@ -329,10 +329,10 @@
         handler (this:DataType).generateSqlString(driver: ref[Driver]): String set_ptr {
             return driver.mapDataType(String(1, "DateTimeDataType"));
         }
-        handler this_type(): SrdRef[DataType] {
-            def d: SrdRef[DateTimeDataType];
+        handler this_type(): SRef[DataType] {
+            var d: SRef[DateTimeDataType];
             d.construct();
-            return castSrdRef[d, DataType];
+            return castSRef[d, DataType];
         }
 
         // Modifier handler
@@ -349,10 +349,10 @@
         handler (this:DataType).generateSqlString(driver: ref[Driver]): String set_ptr {
             return driver.mapDataType(String(1, "UuidDataType"));
         }
-        handler this_type(): SrdRef[DataType] {
-            def d: SrdRef[UuidDataType];
+        handler this_type(): SRef[DataType] {
+            var d: SRef[UuidDataType];
             d.construct();
-            return castSrdRef[d, DataType];
+            return castSRef[d, DataType];
         }
 
         // Modifier handler

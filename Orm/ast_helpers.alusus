@@ -32,7 +32,7 @@
     // Data type modifiers all record their info under the single "dbDataType" metadata, as a list holding the type's
     // name followed by the modifier's params (if any).
     func storeDbDataType (node: ref[Node], typeName: CharsPtr, params: ref[Node]) {
-        def typeParams: SrdRef[Node];
+        var typeParams: SRef[Node];
         if params~ptr == 0 typeParams = Spp.astMgr.cloneAst((ast {}), node)
         else typeParams = Spp.astMgr.cloneAst(params, params);
         node.setMetadata("dbDataType", Spp.astMgr.buildAst(
@@ -104,7 +104,7 @@
     }
 
     function generateVarNames (parent: ref[Node], modifierKwd: CharsPtr) {
-        def vars: Array[ref[Node]] = getVars(parent, modifierKwd);
+        var vars: Array[ref[Node]] = getVars(parent, modifierKwd);
         def names: Array[String];
         def i: Int;
         for i = 0, i < vars.getLength(), ++i names.add(getDefName(vars(i)));
@@ -116,7 +116,7 @@
     }
 
     function getColumnNames (parent: ref[Node], modifierKwd: CharsPtr): Array[String] {
-        def vars: Array[ref[Node]] = getVars(parent, modifierKwd);
+        var vars: Array[ref[Node]] = getVars(parent, modifierKwd);
         def result: Array[String];
         def i: Int;
         for i = 0, i < vars.getLength(), ++i {
@@ -125,12 +125,12 @@
         return result;
     }
 
-    function getColumnName (var: ref[Node]): String {
+    function getColumnName (varAst: ref[Node]): String {
         def params: Array[String];
-        if getMetadataStringParams(var, "column", params) and params.getLength() > 0 {
+        if getMetadataStringParams(varAst, "column", params) and params.getLength() > 0 {
             return params(0);
         } else {
-            return getDefName(var);
+            return getDefName(varAst);
         }
     }
 
@@ -144,7 +144,7 @@
 
     function getVars (parent: ref[Node], modifierKwd: CharsPtr): Array[ref[Node]] {
         processModelBody(parent);
-        def elements: Array[ref[Node]] = Spp.astMgr.findElements(
+        var elements: Array[ref[Node]] = Spp.astMgr.findElements(
             (ast elementType == "var"),
             parent,
             Spp.SeekerFlags.SKIP_OWNERS | Spp.SeekerFlags.SKIP_USES | Spp.SeekerFlags.SKIP_CHILDREN
@@ -171,8 +171,8 @@
     }
 
     // Gets the data type name and params of the given var. Returns false if the var has no data type modifier.
-    function getDbDataType (var: ref[Node], typeName: ref[String], typeParams: ref[Array[String]]): Bool {
-        def info: ref[Node](var.owner.getMetadata("dbDataType"));
+    function getDbDataType (varAst: ref[Node], typeName: ref[String], typeParams: ref[Array[String]]): Bool {
+        def info: ref[Node](varAst.owner.getMetadata("dbDataType"));
         if info~ptr == 0 return false;
         def container: Core.Basic.ContainerOf[info, Node];
         typeName = castRef[container.getElement(0), StringLiteral].value.value;

@@ -1,5 +1,5 @@
 import "Apm";
-Apm.importPackage("Alusus/Rows@0.5", { "Rows.alusus", "Drivers/Mysql.alusus" });
+Apm.importPackage("Alusus/Rows@1.0", { "Rows.alusus", "Drivers/Mysql.alusus" });
 use Srl;
 use Rows;
 
@@ -23,8 +23,8 @@ if !!res {
 }
 data = res;
 
-def i: int = 0;
-def j: int = 0;
+var i: int = 0;
+var j: int = 0;
 for i = 0, i < data.getLength(), i = i + 1 {
     for j = 0, j < data(i).getLength(), j = j + 1 {
         if data(i)(j).isNull Console.print("NULL")

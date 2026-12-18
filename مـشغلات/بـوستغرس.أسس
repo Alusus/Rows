@@ -18,9 +18,9 @@
 اشمل "../Drivers/Postgresql"؛
 
 @دمج وحدة صـفوف {
-    عرف مـشغل_بوستغرس: لقب PostgresqlDriver؛
+    ترجمة ar مـشغل_بوستغرس: PostgresqlDriver؛
     @دمج صنف مـشغل_بوستغرس {
-        عرف هات_اعتماديات_البناء: لقب getBuildDependencies؛
+        ترجمة ar هات_اعتماديات_البناء: getBuildDependencies؛
     }
 }
 

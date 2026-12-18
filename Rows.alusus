@@ -7,12 +7,10 @@ import "Srl/String";
 import "Srl/Possible";
 import "Srl/Nullable";
 
-import "Core/Ast";
-import "Spp";
-import "Spp/Ast";
+import "compiler";
 
 import "Apm";
-Apm.importPackage("Alusus/Threading@0.1");
+Apm.importPackage("Alusus/Threading@1.0");
 
 @merge module Rows {
     use Srl;

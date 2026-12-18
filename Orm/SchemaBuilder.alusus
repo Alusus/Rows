@@ -29,7 +29,7 @@
             this.db~no_deref = value.db;
         }
 
-        handler this.migrate(): SrdRef[Error] {
+        handler this.migrate(): SRef[Error] {
             def migrations: Array[Migration]({ preprocess { generateMigrationsList() } });
             def modelVersions: Map[String, Int](preprocess { generateModelVersionsMap() });
             this.createVersionsTableIfNeeded().{
@@ -59,14 +59,14 @@
         }
 
         function generateModelVersionsMap() {
-            def result: SrdRef[Node] = Spp.astMgr.buildAst((ast Map[String, Int]()), AstTemplateMap());
+            var result: SRef[Node] = Spp.astMgr.buildAst((ast Map[String, Int]()), AstTemplateMap());
             result = buildModelVersionsMapSetStatements(result, schema~ast);
             Spp.astMgr.insertAst(result.obj);
         }
 
         handler this.runMigrations(
             tableVersions: ref[Map[String, Int]], migrations: ref[Array[Migration]]
-        ): SrdRef[Error] {
+        ): SRef[Error] {
             def i: Int;
             for i = 0, i < migrations.getLength(), ++i {
                 migrations(i).migrate(this.db).{
@@ -76,12 +76,12 @@
                     if not this.isNull() return this;
                 };
             }
-            return SrdRef[Error]();
+            return SRef[Error]();
         }
 
         handler this.updateTableVersion(
             tableVersions: ref[Map[String, Int]], tableName: String, newVersion: Int
-        ): SrdRef[Error] {
+        ): SRef[Error] {
             if tableVersions.findPos(tableName) == -1 {
                 def sql: "INSERT INTO table_versions(name, version) VALUES (%s, %i)";
                 this.db.exec(sql, tableName, newVersion).{
@@ -94,7 +94,7 @@
                 }
             }
             tableVersions(tableName) = newVersion;
-            return SrdRef[Error]();
+            return SRef[Error]();
         }
 
         handler this.getTableVersions(): Possible[Map[String, Int]] {
@@ -112,7 +112,7 @@
             return Possible[Map[String, Int]].success(tableVersions);
         }
 
-        handler this.createVersionsTableIfNeeded(): SrdRef[Error] {
+        handler this.createVersionsTableIfNeeded(): SRef[Error] {
             def sql:
                 "CREATE TABLE IF NOT EXISTS table_versions ("
                     "name VARCHAR(256) PRIMARY KEY,"

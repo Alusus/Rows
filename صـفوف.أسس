@@ -16,150 +16,150 @@
  */
 
 اشمل "Rows.alusus"؛
-عرف صـفوف: لقب Rows؛
+ترجمة ar صـفوف: Rows؛
 @دمج وحدة صـفوف {
-    عرف مـعطيات_الاتصال: لقب ConnectionParams؛
+    ترجمة ar مـعطيات_الاتصال: ConnectionParams؛
     @دمج صنف مـعطيات_الاتصال {
-        عرف اسم_قاعدة_البيانات: لقب dbName؛
-        عرف اسم_المستخدم: لقب userName؛
-        عرف كلمة_السر: لقب password؛
-        عرف عنوان_الخادم: لقب host؛
-        عرف المنفذ: لقب port؛
+        ترجمة ar اسم_قاعدة_البيانات: dbName؛
+        ترجمة ar اسم_المستخدم: userName؛
+        ترجمة ar كلمة_السر: password؛
+        ترجمة ar عنوان_الخادم: host؛
+        ترجمة ar المنفذ: port؛
     }
 
-    عرف مـشغل: لقب Driver؛
+    ترجمة ar مـشغل: Driver؛
     @دمج صنف مـشغل {
-        عرف اتصل: لقب connect؛
-        عرف افصل: لقب disconnect؛
-        عرف أمتصل: لقب isConnected؛
-        عرف هل_بدئ_الاتصال: لقب isConnectionEstablished؛
-        عرف هات_معطيات_الاتصال: لقب getConnectionParams؛
-        عرف هات_آخر_خطأ: لقب getLastError؛
-        عرف نفذ: لقب exec؛
+        ترجمة ar اتصل: connect؛
+        ترجمة ar افصل: disconnect؛
+        ترجمة ar أمتصل: isConnected؛
+        ترجمة ar هل_بدئ_الاتصال: isConnectionEstablished؛
+        ترجمة ar هات_معطيات_الاتصال: getConnectionParams؛
+        ترجمة ar هات_آخر_خطأ: getLastError؛
+        ترجمة ar نفذ: exec؛
     }
 
-    عرف قـيمة: لقب Value؛
+    ترجمة ar قـيمة: Value؛
 
-    عرف إنـشاء_جدول: لقب CreateTable؛
+    ترجمة ar إنـشاء_جدول: CreateTable؛
     @دمج صنف إنـشاء_جدول {
-        عرف الاسم: لقب name؛
-        عرف جديد_فقط: لقب notExists؛
-        عرف الحقول: لقب columns؛
-        عرف الفهرس_الرئيسي: لقب primaryKey؛
-        عرف فهارس_الوصل: لقب foreignKeys؛
+        ترجمة ar الاسم: name؛
+        ترجمة ar جديد_فقط: notExists؛
+        ترجمة ar الحقول: columns؛
+        ترجمة ar الفهرس_الرئيسي: primaryKey؛
+        ترجمة ar فهارس_الوصل: foreignKeys؛
     }
 
-    عرف حـذف: لقب Delete؛
+    ترجمة ar حـذف: Delete؛
     @دمج صنف حـذف {
-        عرف الجدول: لقب table؛
-        عرف الشرط: لقب condition؛
+        ترجمة ar الجدول: table؛
+        ترجمة ar الشرط: condition؛
     }
 
-    عرف إدخـال: لقب Insert؛
+    ترجمة ar إدخـال: Insert؛
     @دمج صنف إدخـال {
-        عرف الجدول: لقب table؛
-        عرف البيانات: لقب data؛
-        عرف الحقول: لقب columns؛
+        ترجمة ar الجدول: table؛
+        ترجمة ar البيانات: data؛
+        ترجمة ar الحقول: columns؛
     }
 
-    عرف جـلب: لقب Select؛
+    ترجمة ar جـلب: Select؛
     @دمج صنف جـلب {
-        عرف الجدول: لقب table؛
-        عرف الحقول: لقب fields؛
-        عرف الشرط: لقب condition؛
-        عرف الترتيب: لقب orderBy؛
+        ترجمة ar الجدول: table؛
+        ترجمة ar الحقول: fields؛
+        ترجمة ar الشرط: condition؛
+        ترجمة ar الترتيب: orderBy؛
     }
 
-    عرف تـحديث: لقب Update؛
+    ترجمة ar تـحديث: Update؛
     @دمج صنف تـحديث {
-        عرف الجدول: لقب table؛
-        عرف البيانات: لقب data؛
-        عرف الحقول: لقب columns؛
-        عرف الشرط: لقب condition؛
+        ترجمة ar الجدول: table؛
+        ترجمة ar البيانات: data؛
+        ترجمة ar الحقول: columns؛
+        ترجمة ar الشرط: condition؛
     }
 
-    عرف حـقل: لقب Column؛
+    ترجمة ar حـقل: Column؛
     @دمج صنف حـقل {
-        عرف الصنف: لقب dataType؛
-        عرف إلزامي: لقب notNull؛
-        عرف فريد: لقب unique؛
-        عرف القيمة_الافتراضية: لقب default؛
-        عرف التحقق: لقب check؛
+        ترجمة ar الصنف: dataType؛
+        ترجمة ar إلزامي: notNull؛
+        ترجمة ar فريد: unique؛
+        ترجمة ar القيمة_الافتراضية: default؛
+        ترجمة ar التحقق: check؛
     }
 
-    عرف فـهرس_وصل: لقب ForeignKey؛
+    ترجمة ar فـهرس_وصل: ForeignKey؛
 
-    عرف اسـتعلام: لقب Query؛
+    ترجمة ar اسـتعلام: Query؛
     @دمج صنف اسـتعلام {
-        عرف رتب: لقب order؛
-        عرف حيثما: لقب where؛
-        عرف حدث: لقب update؛
-        عرف اجلب: لقب select؛
-        عرف احفظ: لقب save؛
-        عرف احذف: لقب delete؛
+        ترجمة ar رتب: order؛
+        ترجمة ar حيثما: where؛
+        ترجمة ar حدث: update؛
+        ترجمة ar اجلب: select؛
+        ترجمة ar احفظ: save؛
+        ترجمة ar احذف: delete؛
     }
 
-    عرف مـهيكل: لقب SchemaBuilder؛
+    ترجمة ar مـهيكل: SchemaBuilder؛
     @دمج صنف مـهيكل {
-        عرف واكب: لقب migrate؛
+        ترجمة ar واكب: migrate؛
     }
 
-    عرف قـاعدة_بيانات: لقب Db؛
+    ترجمة ar قـاعدة_بيانات: Db؛
     @دمج صنف قـاعدة_بيانات {
-        عرف تدوين: لقب logging؛
-        عرف انتظار_إعادة_الاتصال: لقب reconnectionDelay؛
-        عرف عدد_محاولات_إعادة_الاتصال: لقب reconnectionAttemptCount؛
-        عرف هيئ: لقب init؛
-        عرف أمتصل: لقب isConnected؛
-        عرف هات_آخر_خطأ: لقب getLastError؛
-        عرف نفذ: لقب exec؛
-        عرف نفذ_جلبا: لقب execSelect؛
-        عرف من: لقب from؛
-        عرف احفظ: لقب save؛
-        عرف مهيكل: لقب schemaBuilder؛
+        ترجمة ar تدوين: logging؛
+        ترجمة ar انتظار_إعادة_الاتصال: reconnectionDelay؛
+        ترجمة ar عدد_محاولات_إعادة_الاتصال: reconnectionAttemptCount؛
+        ترجمة ar هيئ: init؛
+        ترجمة ar أمتصل: isConnected؛
+        ترجمة ar هات_آخر_خطأ: getLastError؛
+        ترجمة ar نفذ: exec؛
+        ترجمة ar نفذ_جلبا: execSelect؛
+        ترجمة ar من: from؛
+        ترجمة ar احفظ: save؛
+        ترجمة ar مهيكل: schemaBuilder؛
     }
 
     // أصناف البيانات.
-    عرف صـنف_بيانات_صحيح: لقب IntDataType؛
-    عرف صـنف_بيانات_صحيح_كبير: لقب BigIntDataType؛
-    عرف صـنف_بيانات_صحيح_صغير: لقب SmallIntDataType؛
-    عرف صـنف_بيانات_صحيح_ضئيل: لقب TinyIntDataType؛
-    عرف صـنف_بيانات_ثنائي: لقب BoolDataType؛
-    عرف صـنف_بيانات_حقيقي: لقب RealDataType؛
-    عرف صـنف_بيانات_عائم: لقب FloatDataType؛
-    عرف صـنف_بيانات_عشري: لقب DecimalDataType؛
-    عرف صـنف_بيانات_إكسمل: لقب XmlDataType؛
-    عرف صـنف_بيانات_محارف_مرنة: لقب VarCharDataType؛
-    عرف صـنف_بيانات_محارف: لقب CharDataType؛
-    عرف صـنف_بيانات_نص_كبير: لقب TextDataType؛
-    عرف صـنف_بيانات_تاريخ: لقب DateDataType؛
-    عرف صـنف_بيانات_تاريخ_ووقت: لقب DateTimeDataType؛
-    عرف صـنف_بيانات_معرف_عالمي: لقب UuidDataType؛
+    ترجمة ar صـنف_بيانات_صحيح: IntDataType؛
+    ترجمة ar صـنف_بيانات_صحيح_كبير: BigIntDataType؛
+    ترجمة ar صـنف_بيانات_صحيح_صغير: SmallIntDataType؛
+    ترجمة ar صـنف_بيانات_صحيح_ضئيل: TinyIntDataType؛
+    ترجمة ar صـنف_بيانات_ثنائي: BoolDataType؛
+    ترجمة ar صـنف_بيانات_حقيقي: RealDataType؛
+    ترجمة ar صـنف_بيانات_عائم: FloatDataType؛
+    ترجمة ar صـنف_بيانات_عشري: DecimalDataType؛
+    ترجمة ar صـنف_بيانات_إكسمل: XmlDataType؛
+    ترجمة ar صـنف_بيانات_محارف_مرنة: VarCharDataType؛
+    ترجمة ar صـنف_بيانات_محارف: CharDataType؛
+    ترجمة ar صـنف_بيانات_نص_كبير: TextDataType؛
+    ترجمة ar صـنف_بيانات_تاريخ: DateDataType؛
+    ترجمة ar صـنف_بيانات_تاريخ_ووقت: DateTimeDataType؛
+    ترجمة ar صـنف_بيانات_معرف_عالمي: UuidDataType؛
 
     ماكرو عرف_أساسيات_الجدول {
         ‏صـفوف.define_model_essentials[]؛
-        عرف قب: لقب db؛
-        عرف احفظ: لقب save؛
-        عرف احذف: لقب delete؛
+        ترجمة ar قب: db؛
+        ترجمة ar احفظ: save؛
+        ترجمة ar احذف: delete؛
     }
 
     // مبدلات الجداول والحقول
-    عرف جدول: لقب model؛
-    عرف حقل: لقب column؛
-    عرف فهرس_رئيسي: لقب primaryKey؛
-    عرف فهرس_وصل: لقب foreignKey؛
-    عرف إلزامي: لقب notNull؛
-    عرف فريد: لقب unique؛
-    عرف مبدئي: لقب default؛
-    عرف تحقق: لقب check؛
+    ترجمة ar جدول: model؛
+    ترجمة ar حقل: column؛
+    ترجمة ar فهرس_رئيسي: primaryKey؛
+    ترجمة ar فهرس_وصل: foreignKey؛
+    ترجمة ar إلزامي: notNull؛
+    ترجمة ar فريد: unique؛
+    ترجمة ar مبدئي: default؛
+    ترجمة ar تحقق: check؛
     // المواكبة
-    عرف مواكبة: لقب migration؛
+    ترجمة ar مواكبة: migration؛
 
-    عرف أخـطاء: لقب Errors؛
+    ترجمة ar أخـطاء: Errors؛
     @دمج وحدة أخـطاء {
-        عرف _قب_غير_مهيأة_: لقب DB_NOT_INITIALIZED؛
-        عرف _قب_غير_متصلة_: لقب DB_NOT_CONNECTED؛
-        عرف _خطأ_سكول_: لقب SQL_ERROR؛
-        عرف _التصال_مفقود_: لقب CONNECTION_MISSING؛
+        ترجمة ar _قب_غير_مهيأة_: DB_NOT_INITIALIZED؛
+        ترجمة ar _قب_غير_متصلة_: DB_NOT_CONNECTED؛
+        ترجمة ar _خطأ_سكول_: SQL_ERROR؛
+        ترجمة ar _التصال_مفقود_: CONNECTION_MISSING؛
     }
 }

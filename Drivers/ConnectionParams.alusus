@@ -23,7 +23,7 @@
         def userName: String;
         def password: String;
         def host: String;
-        def port: int = 0;
+        var port: int = 0;
 
         handler this~init() {}
 

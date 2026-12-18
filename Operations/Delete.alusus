@@ -32,7 +32,7 @@
         }
 
         handler this.generateSqlString(): String {
-            def str: String = String("DELETE FROM ") + this._table;
+            var str: String = String("DELETE FROM ") + this._table;
             if this._condition != "" {
                 str += String(" WHERE ") + this._condition + String(";");
             }

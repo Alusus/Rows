@@ -22,7 +22,7 @@
         handler this~init() {}
         Spp.astMgr.insertCopyHandlers[];
 
-        def migrate: ptr[func (ref[Db]) => SrdRef[Error]];
+        var migrate: ptr[func (ref[Db]) => SRef[Error]];
         def tableName: String;
         def fromVersion: Int;
         def toVersion: Int;

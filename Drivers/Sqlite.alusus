@@ -30,8 +30,8 @@ import "libsqlite3.so.0";
 
         def connectionParams: ConnectionParams;
         def connectionState: String;
-        def connection: Sqlite.DbHandle = 0;
-        def stmt: Sqlite.StmtHandle = 0;
+        var connection: Sqlite.DbHandle = 0;
+        var stmt: Sqlite.StmtHandle = 0;
 
         def CONNECTION_SUCCESSFUL: "connected";
 
@@ -45,11 +45,11 @@ import "libsqlite3.so.0";
             }) });
         }
 
-        handler this_type(params: ref[ConnectionParams]): SrdRef[Driver] {
-            def d: SrdRef[SqliteDriver];
+        handler this_type(params: ref[ConnectionParams]): SRef[Driver] {
+            var d: SRef[SqliteDriver];
             d.construct();
             d.connect(params);
-            return castSrdRef[d, Driver];
+            return castSRef[d, Driver];
         }
 
         handler this~init() {
@@ -122,7 +122,7 @@ import "libsqlite3.so.0";
         }
 
         handler (this:Driver).getValue(i: Int): Nullable[String] set_ptr {
-            def val: CharsPtr = Sqlite.column_text(this.stmt, i);
+            var val: CharsPtr = Sqlite.column_text(this.stmt, i);
             if val == 0 return Nullable[String]()
             else return Nullable[String](String(val));
         }
