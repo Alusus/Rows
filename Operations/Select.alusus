@@ -23,17 +23,14 @@
         handler this.table = Array[String] {
             if value.getLength() == 0 {
                 this._table = "";
-            } else if value.getLength() == 1 {
-                this._table = escapeString(value(0));
             } else {
-                this._table = String("(") + escapeString(value(0));
-                def i: int;
+                this._table = escapeString(value(0));
+                var i: Int;
                 for i = 1, i < value.getLength(), i = i + 1 {
                     this._table += String(", ") + escapeString(value(i));
                 }
-                this._table += ")";
             }
-            return this._table;
+            return value;
         }
         handler this.table = String {
             this._table = escapeString(value);
